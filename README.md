@@ -168,9 +168,18 @@ CPU just reset their parser and wait for the next line — neither side returns
 | Item | Value | Notes |
 | ---- | ----- | ----- |
 | CPU RX buffer | **80 bytes recommended (or more)** | longest message is `BO` (68 bytes) |
-| Inter-character timeout | **100 ms** | if no next byte arrives within 100 ms mid-line, reset the parser and skip until the next `\r\n` |
+| Inter-character timeout | **100 ms (recommended)** | if no next byte arrives within 100 ms mid-line, reset the parser and skip until the next `\r\n`. **Recommended, not required** (minimum FPGA implementations may omit it; see the note below) |
 | `PI`/`+PI` round trip | PC waits up to 1000 ms; 3 consecutive failures = treat as disconnected | the CPU responds immediately |
 | Move timeout | configurable on PC side (default 30 s) | on timeout the PC shows a warning |
+
+**Inter-character timeout**: the inter-character timeout is **recommended**;
+a CPU that does not implement it still conforms to this specification. Its
+purpose is to keep the rest of a line that was cut off mid-way (cable re-plug,
+noise) from being joined to the head of the next line. Without it, the joined
+line becomes an unknown command: the CPU responds with `-<NN>` per §5.1 and
+recovers from the next `\r\n` (only one line is lost). Minimum FPGA
+implementations may omit it. It is recommended for CPUs that run unattended
+on real hardware for long periods.
 
 ## 7. Message Formats
 
