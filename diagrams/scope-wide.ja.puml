@@ -1,0 +1,50 @@
+@startuml
+' スライド用の横並び版。内容は scope.ja.puml と同じ。
+left to right direction
+hide stereotype
+
+skinparam shadowing false
+skinparam ArrowColor black
+skinparam defaultFontSize 18
+skinparam rectangleFontSize 18
+
+skinparam rectangle {
+    BackgroundColor<<net>> #F5F5F5
+    BackgroundColor<<PC>> #F5F5F5
+    BackgroundColor<<scope>> #FFCDD2
+    BorderColor<<scope>> #C62828
+    BorderThickness<<scope>> 3
+    BackgroundColor<<phy>> #F5F5F5
+    BackgroundColor<<cpu>> #F5F5F5
+    BackgroundColor<<out>> #E0E0E0
+    BackgroundColor<<in>> #FFF9C4
+}
+
+rectangle "ネットワーク区間\n（範囲外・サーバ側）" as net <<net>> {
+  rectangle "対戦サーバ\nTCP / WebSocket / TLS\n認証\n対戦の組み合わせ" as netsrv <<out>>
+}
+
+rectangle "PC 側\n（範囲外・実装自由）" as server <<PC>> {
+  rectangle "シリアル送受信" as srv_ser <<out>>
+}
+
+rectangle "本書が規定する範囲\nUART プロトコル" as scope <<scope>> {
+  rectangle "アプリケーション層\nメッセージ書式\nCRLF 行終端" as app <<in>>
+  rectangle "リンク層\nボーレート / 8N1\nフロー制御なし" as link <<in>>
+}
+
+rectangle "物理層\n（範囲外・製作者の領分）" as phy <<phy>> {
+  rectangle "USB-UART 変換器" as usb <<out>>
+  rectangle "電圧レベル\nケーブル・コネクタ" as wire <<out>>
+}
+
+rectangle "CPU 側\n（範囲外・実装自由）" as cpu <<cpu>> {
+  rectangle "自作 CPU\nFPGA / MCU\nディスクリート" as mycpu <<out>>
+}
+
+net --> server : RUP の行を\nそのまま運ぶ\n（任意）
+server --> scope
+scope --> phy
+phy --> cpu
+
+@enduml

@@ -1,0 +1,50 @@
+@startuml
+' Wide (left-to-right) variant for slides. Same content as scope.en.puml.
+left to right direction
+hide stereotype
+
+skinparam shadowing false
+skinparam ArrowColor black
+skinparam defaultFontSize 18
+skinparam rectangleFontSize 18
+
+skinparam rectangle {
+    BackgroundColor<<net>> #F5F5F5
+    BackgroundColor<<PC>> #F5F5F5
+    BackgroundColor<<scope>> #FFCDD2
+    BorderColor<<scope>> #C62828
+    BorderThickness<<scope>> 3
+    BackgroundColor<<phy>> #F5F5F5
+    BackgroundColor<<cpu>> #F5F5F5
+    BackgroundColor<<out>> #E0E0E0
+    BackgroundColor<<in>> #FFF9C4
+}
+
+rectangle "Network segment\n(out of scope, server side)" as net <<net>> {
+  rectangle "Match server\nTCP / WebSocket / TLS\nauthentication\nmatchmaking" as netsrv <<out>>
+}
+
+rectangle "PC side\n(out of scope, free)" as server <<PC>> {
+  rectangle "Serial I/O" as srv_ser <<out>>
+}
+
+rectangle "Specified by this document\nUART protocol" as scope <<scope>> {
+  rectangle "Application layer\nmessage format\nCRLF line ending" as app <<in>>
+  rectangle "Link layer\nbaud rate / 8N1\nno flow control" as link <<in>>
+}
+
+rectangle "Physical layer\n(out of scope, implementer's domain)" as phy <<phy>> {
+  rectangle "USB-UART converter" as usb <<out>>
+  rectangle "Voltage levels\ncables, connectors" as wire <<out>>
+}
+
+rectangle "CPU side\n(out of scope, free)" as cpu <<cpu>> {
+  rectangle "Custom CPU\nFPGA / MCU\ndiscrete" as mycpu <<out>>
+}
+
+net --> server : carries RUP lines\nunchanged\n(optional)
+server --> scope
+scope --> phy
+phy --> cpu
+
+@enduml
