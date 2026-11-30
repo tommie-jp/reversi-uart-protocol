@@ -183,7 +183,7 @@ it and do not respond with `-`.
 line) is **not** a violation; it is **silently discarded**. This allows users
 to press Enter accidentally on a serial terminal, or send a stray `\r\n` to
 clear the line buffer, without triggering an error response. Both host and
-CPU just reset their parser and wait for the next line — neither side returns
+CPU just reset their parser and wait for the next line; neither side returns
 `-NN`.
 
 ### 5.2 Line-Ending Rules
@@ -343,7 +343,7 @@ Required for queries from the PC; optional for notifications.
 | # | Format | Required | Replies to | Meaning |
 | - | ------ | -------- | ---------- | ------- |
 | 9 | `+PI\r\n` | ✔ | `PI\r\n` | Success response to PI (replaces v0.1 `PO`). |
-| 10 | `+VE<NN>[<name>]\r\n` | ✔ | `VE\r\n` | Success response to VE. `<NN>` is **fixed 2-digit ASCII protocol version** (`00`-`99`, leading zero required, `+VE1xxx` is invalid). `<name>` is an identifier (ASCII printable 0x20-0x7E, 0-16 chars; **omittable** — minimum FPGA implementations may send `+VE02\r\n`). For now only `02` (Draft v0.2) is supported. Examples: `+VE02\r\n` / `+VE02MyCPU-v1\r\n` |
+| 10 | `+VE<NN>[<name>]\r\n` | ✔ | `VE\r\n` | Success response to VE. `<NN>` is **fixed 2-digit ASCII protocol version** (`00`-`99`, leading zero required, `+VE1xxx` is invalid). `<name>` is an identifier (ASCII printable 0x20-0x7E, 0-16 chars; **omittable**: minimum FPGA implementations may send `+VE02\r\n`). For now only `02` (Draft v0.2) is supported. Examples: `+VE02\r\n` / `+VE02MyCPU-v1\r\n` |
 | 11 | `+CA <space-separated mnemonics>\r\n` | ✔ | `CA\r\n` | Success response to CA. Lists every receivable command the CPU supports (required, optional, and `X*` extensions; order is implementation-defined). `+CA` itself is included. Example: `+CA PI VE CA SB SW MO PA BO EB EW ED XI XB\r\n`. Each token is `[A-Z]{2}` by default; future versions may add a `MNEMONIC:<metadata>` form, so parsers MUST ignore unknown tokens containing `:`. The response line is expected to fit in 256 bytes. |
 | 12 | `+X*[<data>]\r\n` | | `X*\r\n` | Success response to an extension query. Example: `+XB clk=1.795MHz tick=557ns\r\n` |
 | 13 | `+<CMD>\r\n` | | (any notification) | Optional ack to a notification. Example: `+SB\r\n`. The PC silently discards it. |
@@ -415,22 +415,22 @@ PlantUML source: [diagrams/board-coord.en.puml](diagrams/board-coord.en.puml)
 ## 9. Protocol Design Guidelines
 
 - **One message per line**. Stateless, so the CPU-side parser stays simple.
-- **`+`/`-` response prefix carries semantics** — the first character of a line
+- **`+`/`-` response prefix carries semantics**: the first character of a line
   distinguishes "self-initiated notification vs response" and "success vs
   error" (see §5). Inspired by POP3's `+OK`/`-ERR`.
-- **Responses required only for queries** — `PI`, `VE`, `CA`, `X*` queries require
+- **Responses required only for queries**: `PI`, `VE`, `CA`, `X*` queries require
   a `+`/`-` response. Notifications (`SB`, `MO`, etc.) make a response optional.
-- **The CPU must not echo received bytes** — this is a machine-to-machine
+- **The CPU must not echo received bytes**: this is a machine-to-machine
   protocol, and an echo mixed into the receive stream would break parsing.
   The host should still parse robustly even if echo somehow leaks.
-- **No retries** — the CPU just waits silently until timeout for a response.
+- **No retries**: the CPU just waits silently until timeout for a response.
 - **On `RE\r\n` (READY)**, the host re-sends the most recent instruction
   (absorbing boot-timing variations). Important as a recovery mechanism for
   24/7 bot operation if the CPU resets independently.
 - **Commands invalid in the current state** (e.g. receiving `MOd?` while IDLE)
   are **silently dropped** (skip until `\r\n` and reset the parser). The
   implementer may optionally return `-06\r\n` (Invalid protocol state).
-- **The `X*` extension namespace is not a violation** — commands starting with
+- **The `X*` extension namespace is not a violation**: commands starting with
   `X` are CPU-implementer territory. PC parsers log `X*` / `+X*` / `-X*` only
   and never respond with `-`.
 
@@ -550,7 +550,7 @@ at a glance.
 - `→Cn`: transition to state Cn
 - `—`: silently discard (reset parser and skip to next `\r\n`; optionally
   return `-06\r\n` for Invalid protocol state)
-- `※`: **Open issue (undecided)** — see §[15. Open Issues](#15-open-issues)
+- `※`: **Open issue (undecided)**: see §[15. Open Issues](#15-open-issues)
 
 **Notes**:
 
@@ -604,8 +604,8 @@ current board as `BO<64-char>\r\n` and re-sends **the most recent instruction**
 
 `RS` is optional. CPU implementations that delegate board management to the
 host (sync via `BO` every move) need not use it. Implementations that maintain
-an internal board are encouraged to use it — it provides a self-recovery path
-from PC-side bugs or bit corruption.
+an internal board are encouraged to use it, because it provides a
+self-recovery path from PC-side bugs or bit corruption.
 
 **Retry policy (host side)**: if `RS` arrives repeatedly without the
 `RS` → `BO` plus instruction re-send resolving it, the host may abort the
@@ -670,8 +670,8 @@ sets raw mode itself, so this is not needed there).
   Typing `PI`+Enter at a serial monitor produces the spec-compliant byte
   sequence directly, so first-pass debugging feels natural.
 - **De-facto standard for ASCII text protocols on the internet**: from Telnet
-  (RFC 854) onward, line-oriented wire formats — HTTP / SMTP / IRC / FTP
-  command channel etc. — historically use CRLF. This document follows that
+  (RFC 854) onward, line-oriented wire formats (HTTP / SMTP / IRC / FTP
+  command channel etc.) historically use CRLF. This document follows that
   tradition.
 - **Affinity with the Windows toolchain**: Notepad, PowerShell, and Command
   Prompt natively handle CR+LF.
@@ -729,7 +729,7 @@ Introduced in v0.2. A 1-character scheme **inspired by POP3 (RFC 1939)
 - **Minimum FPGA implementation cost**: emit a `+` or `-` byte before the
   reply. The compare/branch logic stays trivial.
 - **Mnemonic reduction**: v0.1's `PO` (PI reply) and `ER<NN>` (error reply)
-  collapse to `+PI` and `-NN` in v0.2 — two fewer mnemonics to memorize.
+  collapse to `+PI` and `-NN` in v0.2, leaving two fewer mnemonics to memorize.
 
 Comparison with alternatives considered during v0.2 design:
 
