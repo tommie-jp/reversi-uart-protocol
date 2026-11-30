@@ -2,7 +2,7 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
-2026-05-05
+2026-12-01
 
 提案者: [tommie.jp](https://tommie.jp) ([@tommie-jp](https://github.com/tommie-jp))
 
