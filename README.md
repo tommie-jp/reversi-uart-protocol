@@ -31,6 +31,7 @@ in Japanese)
     - [5.1 Handling Spec Violations on Receive](#51-handling-spec-violations-on-receive)
     - [5.2 Line-Ending Rules](#52-line-ending-rules)
   - [6. Buffers and Timeouts](#6-buffers-and-timeouts)
+    - [6.1 Timing Values for the Network Segment (Reference)](#61-timing-values-for-the-network-segment-reference)
   - [7. Message Formats](#7-message-formats)
     - [7.1 PC → CPU (input to CPU)](#71-pc--cpu-input-to-cpu)
     - [7.2 CPU → PC (CPU send)](#72-cpu--pc-cpu-send)
@@ -78,10 +79,24 @@ PlantUML source: [diagrams/scope.en.puml](diagrams/scope.en.puml)
 | Link (baud rate, byte format) | ✅ This doc | |
 | Physical (USB-UART converter, voltage levels, cables, connectors) | ❌ Out of scope | CPU implementer's domain |
 | PC side (terminal software, etc.) | ❌ Out of scope | PC-side implementation dependent |
+| Network segment (transport, authentication, matchmaking) | ❌ Out of scope | server-side implementation dependent |
 
 **Assumption**: a USB-UART converter is plugged into the PC's USB port, and
 its UART lines are wired to the CPU. Bytes flow bidirectionally at the
 physical level.
+
+**Use over a network**: RUP lines can also be carried unchanged over a
+network such as TCP or WebSocket (for example, matches played through a
+server). Even then, this document defines only the **format and meaning of
+the lines**; the following are out of scope.
+
+- Transport (TCP / WebSocket, encryption with TLS)
+- Authentication of the peer, and matchmaking
+- Timing values for the network segment (see §6.1 for reference values)
+
+The link layer (§4) and the values in §6 (inter-character timeout, `PI`
+response wait) are for the UART segment and do not apply to the network
+segment.
 
 ## 3. Test Setup Example
 
@@ -234,6 +249,39 @@ This rule applies **to the UART segment only**. Do not apply it to a segment
 that carries RUP lines over a network such as TCP or WebSocket (a network may
 deliver one line in pieces, so a gap of more than 100 ms does not mean the
 line was cut off).
+
+### 6.1 Timing Values for the Network Segment (Reference)
+
+Timing values for a segment that carries RUP lines over a network (§2) are out
+of scope for this document, but the following are offered as a starting point
+for server implementations. They are **reference values, not requirements**;
+adjust them to the delays you actually measure.
+
+| Item | UART segment (table above) | Network segment (reference) |
+| ---- | -------------------------- | --------------------------- |
+| `PI` response wait | 1000 ms | 5000 ms |
+| Consecutive failures treated as disconnect | 3 | 3 |
+| Interval between `PI`s | not specified | 10 s (may be skipped if any line was received in that time) |
+| Inter-character timeout | 100 ms (recommended) | not applied |
+| Move timeout | 30 s (configurable) | thinking time + 5 s |
+| Grace period for reconnecting after a disconnect | none | 60 s (the game may be abandoned after that) |
+
+- **Response wait 5000 ms**: one lost packet stalls TCP for 0.2–1 s while it
+  retransmits, and two in a row for about 3 s. With 1000 ms, a single lost
+  packet would be counted as a failure.
+- **`PI` interval 10 s**: a disconnect is noticed within at most
+  10 + 5 × 3 = 25 s, which is shorter than the 30 s move timeout.
+- **Move timeout = thinking time + 5 s**: the time measured at the server
+  includes the round-trip delay. Adding the same 5 s as the response wait
+  keeps it from eating into the CPU's thinking time.
+- **Reconnect grace period 60 s**: a brief line drop should not lose the game.
+  On reconnect, synchronize the board with `BO` and re-send the most recent
+  instruction (the same flow as `RE` in §13).
+
+These values assume that the server sends `PI` to the CPU through the relaying
+PC. If the relaying PC sends `PI` to the CPU itself and the server only
+watches its connection to the PC, the UART segment keeps the values in the
+table above and the values here apply between the server and the PC.
 
 ## 7. Message Formats
 
