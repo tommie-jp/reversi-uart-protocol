@@ -213,9 +213,8 @@ rules.
 Terminal software and the OS tty layer can silently convert CR+LF → LF,
 LF → CR+LF, or CR → LF depending on their settings. Because every line ends
 with `0x0D 0x0A` and the receiver rejects anything else, any such conversion
-produces `-03` on the very first line. RUP performs on every line the check
-that the PNG file signature (`89 50 4E 47 0D 0A 1A 0A`) performs once at the
-start of a file. See §14.1 for common conversions and how they show up.
+produces `-03` on the very first line. See §14.1 for common conversions and
+how they show up.
 
 **Implementation**: two flags are enough — "the previous byte was CR" and
 "skipping".
