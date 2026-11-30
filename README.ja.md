@@ -139,8 +139,8 @@ PlantUML ソース: [diagrams/test-setup.ja.puml](diagrams/test-setup.ja.puml)
     | ---- | ---- | ---- |
     | `XI` | デバイス情報 (Identification) | `+XI pf=rp2350 chip=B2 ram=520KB` |
     | `XB` | ベンチマーク (Benchmark) | `+XB clk=1.795MHz tick=557ns` |
-    | `XS` | 探索深さ指定 (Set Depth, NBoard `SD` 相当) | `XS5\r\n` → `+XS\r\n` |
-    | `XH` | 候補手問い合わせ (Hint, NBoard `HI` 相当) | `XH3\r\n` → `+XH d3,c4,e3\r\n` |
+    | `XS` | 探索深さ指定 (Set Depth, NBoard `set depth` 相当) | `XS5\r\n` → `+XS\r\n` |
+    | `XH` | 候補手問い合わせ (Hint, NBoard `hint` に近い。手だけを返し、評価値は返さない) | `XH3\r\n` → `+XH d3,c4,e3\r\n` |
 
 - **MO 等の座標は小文字のみ**（オセロ棋譜の慣習: `MOd3` は OK, `MOD3` は不可）
   - 列インデックス = `ch - 'a'`、行インデックス = `ch - '1'`
@@ -706,5 +706,5 @@ PC 側実装者）からのレビュー結果は別ファイル [設計レビュ
     `+VE<NN>` へのプロトコルバージョン 2 桁の付加（`ST` / `NC` は CPU 側の任意実装）
   - **差異**: NBoard Protocol の改行は LF のみ。本書は CR+LF のみ（§5）なので、
     NBoard の行をそのまま流すことはできない
-  - 未反映（中〜高コスト）: `SD<n>`（探索深さ指定 → v0.2 で `XS` 拡張として実装可能）、
-    `HI<n>`（候補手問い合わせ → `XH` 等）、`BH`（Thor 形式での履歴伝達）、GGF 互換モード
+  - 未反映（中〜高コスト）: NBoard の `set depth <n>`（探索深さ指定 → v0.2 で `XS` 拡張として実装可能）、
+    `hint <n>`（候補手問い合わせ → `XH` 拡張として実装可能。評価値は返さない）、`BH`（Thor 形式での履歴伝達）、GGF 互換モード

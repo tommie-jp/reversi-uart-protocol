@@ -158,8 +158,8 @@ PlantUML source: [diagrams/test-setup.en.puml](diagrams/test-setup.en.puml)
     | ---- | --------------- | ------- |
     | `XI` | Device identification | `+XI pf=rp2350 chip=B2 ram=520KB` |
     | `XB` | Benchmark | `+XB clk=1.795MHz tick=557ns` |
-    | `XS` | Set search depth (NBoard `SD` equivalent) | `XS5\r\n` → `+XS\r\n` |
-    | `XH` | Hint / candidate moves (NBoard `HI` equivalent) | `XH3\r\n` → `+XH d3,c4,e3\r\n` |
+    | `XS` | Set search depth (NBoard `set depth` equivalent) | `XS5\r\n` → `+XS\r\n` |
+    | `XH` | Hint / candidate moves (close to NBoard `hint`; returns moves only, no evaluation values) | `XH3\r\n` → `+XH d3,c4,e3\r\n` |
 
 - **Coordinates such as the `MO` argument are lowercase only** (per Othello
   notational convention: `MOd3` is OK, `MOD3` is not)
@@ -808,6 +808,7 @@ compatibility with other protocols.
     optional CPU-side features)
   - **Difference**: NBoard Protocol ends lines with LF only, while this spec
     requires CR+LF only (§5), so NBoard lines cannot be passed through as-is
-  - Not yet (medium-to-high cost): `SD<n>` (search depth, can be implemented
-    as the v0.2 `XS` extension), `HI<n>` (candidate-move query, e.g. `XH`),
+  - Not yet (medium-to-high cost): NBoard's `set depth <n>` (search depth,
+    can be implemented as the v0.2 `XS` extension), `hint <n>` (candidate-move
+    query, can be implemented as the `XH` extension without evaluation values),
     `BH` (Thor-format history transfer), GGF compatibility mode

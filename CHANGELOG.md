@@ -120,7 +120,8 @@ POP3 (RFC 1939) `CAPA` / IMAP `CAPABILITY` 相当。
 #### 9. `X*` 拡張領域に推奨スロット表を追加（強制力なし）
 
 §5 補足。実装者間のコンベンションとして `XI` (Identification) / `XB` (Benchmark) /
-`XS` (Set Depth, NBoard `SD` 相当) / `XH` (Hint, NBoard `HI` 相当) を推奨割当として
+`XS` (Set Depth, NBoard `set depth` 相当) / `XH` (Hint, NBoard `hint` に近いが評価値は返さない)
+を推奨割当として
 明記。CPU 横断で同一 mnemonic に揃えると PC 側ツールが汎用化できる。
 RUP 仕様としての強制力はない（あくまで `X*` 領域内の慣習）。
 
@@ -162,6 +163,9 @@ PC 側パーサの変更点:
   「NBoard Protocol と整合」を削除（NBoard の改行は LF のみ）
 - §17 の `VE` 応答の `p<N>` 表記を `+VE<NN>` に更新し、NBoard との改行の違いを明記
 - README と `doc/` の資料の間のリンク切れを修正（`doc/` 移動後のパスと節番号）
+- §5 推奨スロット表と §17 の NBoard のコマンド名を、実際の名前 (`set depth` / `hint`) に
+  直した（これまでは RUP 側の検討案の名前 `SD` / `HI` を書いていた）。`XH` は手だけを返し、
+  評価値は返さないと明記
 - `doc/` の NBoard の資料 2 つで、本書の列と拡張案を v0.2 の仕様に合わせた
   （`+PI`・`+VE<NN>`・`-<NN>`、改行 `\r\n`、採用済みの `ST` / `NC`、推奨スロット `XS` / `XH`）
 
