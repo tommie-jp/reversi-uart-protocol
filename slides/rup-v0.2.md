@@ -435,9 +435,9 @@ GitHub
 
 **[github.com/tommie-jp/reversi-uart-protocol](https://github.com/tommie-jp/reversi-uart-protocol)**
 
-- `README.ja.md` ／ `README.md` — 仕様本文（日本語 ／ 英語）
-- `doc/検討事項.md` — 未確定の項目
-- `doc/設計レビュー.md` — 4 つの立場からのレビュー
+- `README.ja.md` ／ `README.md`: 仕様本文（日本語 ／ 英語）
+- `doc/検討事項.md`: 未確定の項目
+- `doc/設計レビュー.md`: 4 つの立場からのレビュー
 
 Issue・PR・実装報告をお待ちしています
 

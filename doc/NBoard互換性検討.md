@@ -156,5 +156,5 @@ FPGA 向けの 2 文字ニモニックは残したまま、**機能面を NBoard
 
 ## 参考
 
-- [README.ja.md](../README.ja.md) — 本書
-- [NBoard-Protocol概要.md](NBoard-Protocol概要.md) — NBoard Protocol のリファレンス
+- [README.ja.md](../README.ja.md): 本書
+- [NBoard-Protocol概要.md](NBoard-Protocol概要.md): NBoard Protocol のリファレンス
