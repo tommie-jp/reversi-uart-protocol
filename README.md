@@ -29,6 +29,7 @@ in Japanese)
   - [4. Link Layer](#4-link-layer)
   - [5. Character Set and Line Endings](#5-character-set-and-line-endings)
     - [5.1 Handling Spec Violations on Receive](#51-handling-spec-violations-on-receive)
+    - [5.2 Line-Ending Rules](#52-line-ending-rules)
   - [6. Buffers and Timeouts](#6-buffers-and-timeouts)
   - [7. Message Formats](#7-message-formats)
     - [7.1 PC → CPU (input to CPU)](#71-pc--cpu-input-to-cpu)
@@ -109,7 +110,13 @@ PlantUML source: [diagrams/test-setup.en.puml](diagrams/test-setup.en.puml)
 
 - ASCII (so a human can debug with a serial monitor)
 - **Line ending is CR+LF (`\r\n`, 0x0D 0x0A) only**. Both directions strictly
-  use CR+LF. LF alone or CR alone is not allowed.
+  use CR+LF. LF alone or CR alone is not allowed. See §5.2 for the
+  receiver-side rules.
+- **Allowed bytes are printable ASCII (0x20–0x7E), CR (0x0D) and LF (0x0A)
+  only**. On receiving a tab, DEL, any other control character, or a byte
+  0x80 or above, treat it as a §5.1 violation: respond once with `-00` at
+  that point and skip up to the next LF. A byte 0x80 or above is a telltale
+  of a parity or data-length mismatch (e.g. 7E1 vs 8N1).
 - **Commands are 2-character uppercase only**. Keywords like `SB`, `SW`, `MO`,
   `PA`, `BO`, `EB`, `EW`, `ED`, `VE`, `PI`, `CA`, `EN`, `RE`, `RS`, `BS`, `ST`,
   `NC` are all 2 uppercase letters. Lowercase (e.g. `pi`) is a spec violation.
@@ -162,6 +169,47 @@ to press Enter accidentally on a serial terminal, or send a stray `\r\n` to
 clear the line buffer, without triggering an error response. Both host and
 CPU just reset their parser and wait for the next line — neither side returns
 `-NN`.
+
+### 5.2 Line-Ending Rules
+
+The receiver delimits lines by the following rules. Host and CPU use the same
+rules.
+
+1. The byte immediately after CR (0x0D) must be LF (0x0A).
+2. The byte immediately before LF (0x0A) must be CR (0x0D).
+3. The only line terminator is a `0x0D 0x0A` pair that satisfies 1 and 2. A
+   receiver **must not accept** LF alone or CR alone as a line terminator (a
+   lenient implementation that accepts them is non-compliant).
+4. On a byte that breaks rule 1 or 2, respond once with `-03` (`-00` in a
+   minimal implementation) at that point, then skip up to the next LF (0x0A)
+   and reset the parser. If the offending byte is itself an LF, reset at that
+   LF.
+
+| Received bytes | Verdict |
+| -------------- | ------- |
+| `PI\r\n` | OK |
+| `PI\n` | violation (the byte before LF is not CR) |
+| `PI\rVE\r\n` | violation (CR is followed by `V`). Skipping up to the next LF also discards `VE` |
+| `PI\r\r\n` | violation (CR is followed by CR) |
+| `\n` | violation. An empty line (§5.1) is exactly `0x0D 0x0A`; a bare LF is not an empty line |
+
+**Purpose**: to detect line endings rewritten somewhere along the path.
+Terminal software and the OS tty layer can silently convert CR+LF → LF,
+LF → CR+LF, or CR → LF depending on their settings. Because every line ends
+with `0x0D 0x0A` and the receiver rejects anything else, any such conversion
+produces `-03` on the very first line. RUP performs on every line the check
+that the PNG file signature (`89 50 4E 47 0D 0A 1A 0A`) performs once at the
+start of a file. See §14.1 for common conversions and how they show up.
+
+**Implementation**: two flags are enough — "the previous byte was CR" and
+"skipping".
+
+**Conformance check**: send each of the four violating examples in the table
+and verify that exactly one line starting with `-` comes back. Then send
+`PI\r\n` and verify that `+PI` comes back (the parser has recovered). Send the
+bytes of each example without gaps: on a CPU that implements the
+inter-character timeout (§6), a 100 ms pause resets the parser and no
+violation is raised.
 
 ## 6. Buffers and Timeouts
 
@@ -269,10 +317,10 @@ fall back to `-00` (Generic) when the cause cannot be pinned down.
 
 | Code | Name | Example trigger |
 | ---- | ---- | --------------- |
-| `00` | Generic / Unspecified | catch-all (used by minimum FPGA when cause is unidentified) |
+| `00` | Generic / Unspecified | catch-all (used by minimum FPGA when cause is unidentified). Receipt of a disallowed byte (tab, control character, 0x80 or above; §5) |
 | `01` | Unknown command | unknown command (`AA\r\n` etc., §5.1). The `X*` namespace is excluded (see §5). |
 | `02` | Lowercase command | lowercase command (`pi\r\n`, `Pi\r\n`, etc., §5) |
-| `03` | Line ending violation | non-CR+LF line ending (LF alone `PI\n`, CR alone `PI\r`, etc., §5) |
+| `03` | Line ending violation | non-CR+LF line ending (LF alone `PI\n`, CR alone `PI\r`, `PI\r\r\n`, etc., §5.2) |
 | `04` | Invalid coordinate format | `MOz9`, `MO9d`, `MOD3`, etc. (§8) |
 | `05` | Illegal move | move that is not legal under the current board (see [open-issues §2](doc/検討事項.md#2-無効な着手--不正応答への対応)) |
 | `06` | Invalid protocol state | a receive that §12 forbids in the current state (e.g. `SB` mid-game) |
@@ -526,6 +574,22 @@ The default is often LF only, so verify the setting on first connection. If
 LF only is sent, the CPU returns `-03` (`-00` in a minimal implementation)
 per §5.1.
 
+**How rewritten line endings show up**: when the §5.2 rules flag a
+violation, PC-side software can use the table below to report a likely
+cause.
+
+| What the PC sees | Where to look |
+| ---------------- | ------------- |
+| The first `PI` gets `-03` (or `-00`) | Line endings are changed on the PC → CPU path: the terminal's transmit new-line setting, or `onlcr` on a Linux tty |
+| Received lines end with a bare LF (`+PI\n`) | CR is dropped on the CPU → PC path (`igncr` on a Linux tty, the terminal's receive new-line setting), or the CPU sends LF only |
+| Received lines end with `\n\n` | CR is turned into LF (`icrnl` on a Linux tty) |
+| Received lines end with `\r\r\n` | LF is turned into CR+LF. A common cause is CPU-side `printf` (or similar) still configured to expand `\n` to `\r\n` while being given `\r\n` |
+| Bytes 0x80 or above arrive | Parity / data-length mismatch (e.g. 7E1 vs 8N1), or a baud-rate mismatch |
+
+When driving a serial device directly with `cat` or `echo` on Linux, first
+disable the tty conversions with `stty -F /dev/ttyUSB0 raw -echo` (pyserial
+sets raw mode itself, so this is not needed there).
+
 ### 14.2 Design Rationale: Key Decisions
 
 #### Uppercase Commands (§5)
@@ -560,6 +624,11 @@ per §5.1.
   in plain ASCII text, so it is more resilient against false positives than a
   bare LF (and recovers cleanly after binary-noise corruption). An isolated
   CR or LF on its own is itself a §5.1 violation signal.
+- **Line-ending rewrites are detected on every line**: when terminal
+  software or the tty layer rewrites line endings, an isolated CR or LF
+  always results. The receiver rejects it by the §5.2 rules, so a
+  misconfiguration shows up on the first line. With an LF-only rule, a
+  conversion to CR+LF is hard to tell apart.
 - **Symmetric TX/RX, single rule**: both CPU and host can implement "`\r\n`
   ends a line, anything else is a §5.1 violation" as one uniform rule. With
   LF-only, an extra "no embedded CR" exclusion clause has to be stated
