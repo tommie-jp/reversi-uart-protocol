@@ -131,8 +131,8 @@ PlantUML source: [diagrams/test-setup.en.puml](diagrams/test-setup.en.puml)
   only**. On receiving a tab, DEL, any other control character, or a byte
   0x80 or above, treat it as a §5.1 violation: respond once with `-07`
   (`-00` in a minimal implementation) at that point and skip up to the next
-  LF. A byte 0x80 or above is a telltale
-  of a parity or data-length mismatch (e.g. 7E1 vs 8N1).
+  LF. A byte 0x80 or above is a sign of a parity or data-length mismatch
+  (e.g. 7E1 vs 8N1).
 - **Commands are 2-character uppercase only**. Keywords like `SB`, `SW`, `MO`,
   `PA`, `BO`, `EB`, `EW`, `ED`, `VE`, `PI`, `CA`, `EN`, `RE`, `RS`, `BS`, `ST`,
   `NC` are all 2 uppercase letters. Lowercase (e.g. `pi`) is a spec violation.
@@ -210,13 +210,13 @@ rules.
 | `\n` | violation. An empty line (§5.1) is exactly `0x0D 0x0A`; a bare LF is not an empty line |
 
 **Purpose**: to detect line endings rewritten somewhere along the path.
-Terminal software and the OS tty layer can silently convert CR+LF → LF,
-LF → CR+LF, or CR → LF depending on their settings. Because every line ends
-with `0x0D 0x0A` and the receiver rejects anything else, any such conversion
-produces `-03` on the very first line. See §14.1 for common conversions and
-how they show up.
+Depending on their settings, terminal software and the OS tty layer can
+convert CR+LF → LF, LF → CR+LF, or CR → LF without the user noticing.
+Because every line ends with `0x0D 0x0A` and the receiver treats anything
+else as a violation, any such conversion produces `-03` on the very first
+line. See §14.1 for common conversions and how they show up.
 
-**Implementation**: two flags are enough — "the previous byte was CR" and
+**Implementation**: two flags are enough: "the previous byte was CR" and
 "skipping".
 
 **Conformance check**: send each of the four violating examples in the table
@@ -272,15 +272,16 @@ adjust them to the delays you actually measure.
   10 + 5 × 3 = 25 s, which is shorter than the 30 s move timeout.
 - **Move timeout = thinking time + 5 s**: the time measured at the server
   includes the round-trip delay. Adding the same 5 s as the response wait
-  keeps it from eating into the CPU's thinking time.
-- **Reconnect grace period 60 s**: a brief line drop should not lose the game.
-  On reconnect, synchronize the board with `BO` and re-send the most recent
-  instruction (the same flow as `RE` in §13).
+  ensures that the CPU's thinking time is not reduced.
+- **Reconnect grace period 60 s**: a brief loss of connection should not
+  count as losing the game. On reconnect, synchronize the board with `BO` and
+  re-send the most recent instruction (the same flow as `RE` in §13).
 
-These values assume that the server sends `PI` to the CPU through the relaying
-PC. If the relaying PC sends `PI` to the CPU itself and the server only
-watches its connection to the PC, the UART segment keeps the values in the
-table above and the values here apply between the server and the PC.
+These values assume that the server sends `PI` and the relaying PC passes it
+on to the CPU. In another setup, the relaying PC sends `PI` to the CPU itself
+and the server only monitors its connection to the PC. In that case the UART
+segment keeps the values in the table above, and the values here apply
+between the server and the PC.
 
 ## 7. Message Formats
 
@@ -635,7 +636,7 @@ cause.
 | What the PC sees | Where to look |
 | ---------------- | ------------- |
 | The first `PI` gets `-03` (or `-00`) | Line endings are changed on the PC → CPU path: the terminal's transmit new-line setting, or `onlcr` on a Linux tty |
-| Received lines end with a bare LF (`+PI\n`) | CR is dropped on the CPU → PC path (`igncr` on a Linux tty, the terminal's receive new-line setting), or the CPU sends LF only |
+| Received lines end with a bare LF (`+PI\n`) | CR is removed on the CPU → PC path (`igncr` on a Linux tty, the terminal's receive new-line setting), or the CPU sends LF only |
 | Received lines end with `\n\n` | CR is turned into LF (`icrnl` on a Linux tty) |
 | Received lines end with `\r\r\n` | LF is turned into CR+LF. A common cause is CPU-side `printf` (or similar) still configured to expand `\n` to `\r\n` while being given `\r\n` |
 | Bytes 0x80 or above arrive, or the CPU returns `-07` | Parity / data-length mismatch (e.g. 7E1 vs 8N1), or a baud-rate mismatch |
@@ -680,9 +681,9 @@ sets raw mode itself, so this is not needed there).
   CR or LF on its own is itself a §5.1 violation signal.
 - **Line-ending rewrites are detected on every line**: when terminal
   software or the tty layer rewrites line endings, an isolated CR or LF
-  always results. The receiver rejects it by the §5.2 rules, so a
-  misconfiguration shows up on the first line. With an LF-only rule, a
-  conversion to CR+LF is hard to tell apart.
+  always results. The receiver treats it as a violation under the §5.2
+  rules, so a misconfiguration shows up on the first line. With an LF-only
+  rule, a conversion to CR+LF is hard to detect.
 - **Symmetric TX/RX, single rule**: both CPU and host can implement "`\r\n`
   ends a line, anything else is a §5.1 violation" as one uniform rule. With
   LF-only, an extra "no embedded CR" exclusion clause has to be stated
