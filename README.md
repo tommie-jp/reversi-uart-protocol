@@ -114,8 +114,9 @@ PlantUML source: [diagrams/test-setup.en.puml](diagrams/test-setup.en.puml)
   receiver-side rules.
 - **Allowed bytes are printable ASCII (0x20–0x7E), CR (0x0D) and LF (0x0A)
   only**. On receiving a tab, DEL, any other control character, or a byte
-  0x80 or above, treat it as a §5.1 violation: respond once with `-00` at
-  that point and skip up to the next LF. A byte 0x80 or above is a telltale
+  0x80 or above, treat it as a §5.1 violation: respond once with `-07`
+  (`-00` in a minimal implementation) at that point and skip up to the next
+  LF. A byte 0x80 or above is a telltale
   of a parity or data-length mismatch (e.g. 7E1 vs 8N1).
 - **Commands are 2-character uppercase only**. Keywords like `SB`, `SW`, `MO`,
   `PA`, `BO`, `EB`, `EW`, `ED`, `VE`, `PI`, `CA`, `EN`, `RE`, `RS`, `BS`, `ST`,
@@ -317,14 +318,15 @@ fall back to `-00` (Generic) when the cause cannot be pinned down.
 
 | Code | Name | Example trigger |
 | ---- | ---- | --------------- |
-| `00` | Generic / Unspecified | catch-all (used by minimum FPGA when cause is unidentified). Receipt of a disallowed byte (tab, control character, 0x80 or above; §5) |
+| `00` | Generic / Unspecified | catch-all (used by minimum FPGA when cause is unidentified) |
 | `01` | Unknown command | unknown command (`AA\r\n` etc., §5.1). The `X*` namespace is excluded (see §5). |
 | `02` | Lowercase command | lowercase command (`pi\r\n`, `Pi\r\n`, etc., §5) |
 | `03` | Line ending violation | non-CR+LF line ending (LF alone `PI\n`, CR alone `PI\r`, `PI\r\r\n`, etc., §5.2) |
 | `04` | Invalid coordinate format | `MOz9`, `MO9d`, `MOD3`, etc. (§8) |
 | `05` | Illegal move | move that is not legal under the current board (see [open-issues §2](doc/検討事項.md#2-無効な着手--不正応答への対応)) |
 | `06` | Invalid protocol state | a receive that §12 forbids in the current state (e.g. `SB` mid-game) |
-| `07` - `29` | Reserved | for future spec versions (v0.3+) |
+| `07` | Invalid character | receipt of a disallowed byte (tab, DEL, control character, 0x80 or above; §5) |
+| `08` - `29` | Reserved | for future spec versions (v0.3+) |
 | `30` - `99` | User-defined | available for individual CPU implementations |
 
 **Minimum FPGA implementation**: sending fixed `-00\r\n` is spec-compliant.
@@ -584,7 +586,7 @@ cause.
 | Received lines end with a bare LF (`+PI\n`) | CR is dropped on the CPU → PC path (`igncr` on a Linux tty, the terminal's receive new-line setting), or the CPU sends LF only |
 | Received lines end with `\n\n` | CR is turned into LF (`icrnl` on a Linux tty) |
 | Received lines end with `\r\r\n` | LF is turned into CR+LF. A common cause is CPU-side `printf` (or similar) still configured to expand `\n` to `\r\n` while being given `\r\n` |
-| Bytes 0x80 or above arrive | Parity / data-length mismatch (e.g. 7E1 vs 8N1), or a baud-rate mismatch |
+| Bytes 0x80 or above arrive, or the CPU returns `-07` | Parity / data-length mismatch (e.g. 7E1 vs 8N1), or a baud-rate mismatch |
 
 When driving a serial device directly with `cat` or `echo` on Linux, first
 disable the tty conversions with `stty -F /dev/ttyUSB0 raw -echo` (pyserial
