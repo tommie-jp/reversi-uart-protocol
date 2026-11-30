@@ -230,6 +230,11 @@ recovers from the next `\r\n` (only one line is lost). Minimum FPGA
 implementations may omit it. It is recommended for CPUs that run unattended
 on real hardware for long periods.
 
+This rule applies **to the UART segment only**. Do not apply it to a segment
+that carries RUP lines over a network such as TCP or WebSocket (a network may
+deliver one line in pieces, so a gap of more than 100 ms does not mean the
+line was cut off).
+
 ## 7. Message Formats
 
 Legend: required = ✔ / optional = blank
