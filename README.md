@@ -305,7 +305,7 @@ response from the CPU; notifications make a response optional.
 | 9 | `VE\r\n` | ✔ | VERSION | query | Version query. The CPU responds with `+VE<NN>[<name>]\r\n` (see §7.2 #10). |
 | 10 | `PI\r\n` | ✔ | PING | query | Ping. The CPU responds with `+PI\r\n` (see §7.2 #9). |
 | 11 | `CA\r\n` | | CAPABILITY | query | Capability query. The CPU responds with `+CA <space-separated mnemonics>\r\n` listing every supported receivable command (required, optional, and `X*` extensions; see §7.2 #11). **Machine-readable capability list, not human-readable help text**. Equivalent to POP3 (RFC 1939) `CAPA` / IMAP `CAPABILITY`. Optional implementation. |
-| 12 | `X*[<args>]\r\n` | | EXTENSION | query | A CPU-implementer-defined extension query. The CPU responds with `+X*[<data>]\r\n` or `-<NN>[ <reason>]\r\n`. Example: `XB\r\n` (extension benchmark request). |
+| 12 | `X*[<args>]\r\n` | | EXTENSION | query | A CPU-implementer-defined extension query. A CPU with a handler for it responds with `+X*[<data>]\r\n` or `-<NN>[ <reason>]\r\n`; a CPU without one discards it without responding (§11). Example: `XB\r\n` (extension benchmark request). |
 
 **Response policy for notifications**: responses to notifications
 (`SB`–`ED`) are optional. The CPU may return `+SB\r\n` etc. as ack, but the
@@ -418,8 +418,10 @@ PlantUML source: [diagrams/board-coord.en.puml](diagrams/board-coord.en.puml)
 - **`+`/`-` response prefix carries semantics**: the first character of a line
   distinguishes "self-initiated notification vs response" and "success vs
   error" (see §5). Inspired by POP3's `+OK`/`-ERR`.
-- **Responses required only for queries**: `PI`, `VE`, `CA`, `X*` queries require
-  a `+`/`-` response. Notifications (`SB`, `MO`, etc.) make a response optional.
+- **Responses required only for queries**: `PI`, `VE`, `CA`, and `X*` queries the
+  CPU has a handler for require a `+`/`-` response (an `X*` without a handler is
+  discarded without a response). Notifications (`SB`, `MO`, etc.) make a
+  response optional.
 - **The CPU must not echo received bytes**: this is a machine-to-machine
   protocol, and an echo mixed into the receive stream would break parsing.
   The host should still parse robustly even if echo somehow leaks.
@@ -537,7 +539,7 @@ messages received from the PC, and each cell is "action / next state".
 Implementers can read off "given event X in state Y, do Z and go to state W"
 at a glance.
 
-| state＼event | `PI` | `VE` | `CA` | `X*` | `SB` | `SW` | `MOd?` | `PA` | `BO...` | `EB`/`EW`/`ED` |
+| state＼event | `PI` | `VE` | `CA` | `X*`⁴ | `SB` | `SW` | `MOd?` | `PA` | `BO...` | `EB`/`EW`/`ED` |
 | ------------ | ---- | ---- | ---- | ---- | ---- | ---- | ------ | ---- | ------- | --------------- |
 | C0: BOOT | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ |
 | C1: IDLE | send `+PI` | send `+VE name` | send `+CA list`³ | send `+X*` or `-NN` | →C2 | →C3 | — | — | overwrite board | — |
@@ -562,6 +564,9 @@ at a glance.
   incoming event).
 - ³ `CA` is optional. CPUs that don't implement it may return `-01` (Unknown
   command).
+- ⁴ The CPU returns `+X*` / `-NN` only when it has a handler for that `X*`.
+  An `X*` without a handler is discarded without a response (§11; not covered
+  by code `01` in §7.3).
 - Side assignment by `SB`/`SW` at game start: receiving `SB` makes the CPU
   black (first) and transitions to C2 (MY_TURN); receiving `SW` makes it white
   (second) and transitions to C3 (WAIT_OPP).
@@ -757,8 +762,8 @@ not collide with the RUP core.
 - **Renaming examples**: pico2's `BM` → `XB`, `ID` → `XI` (unified to
   2 chars under the X prefix).
 - **Forward compatibility**: 26 slots are plenty for hobby CPU usage. NBoard
-  Protocol-compatible extensions (e.g. `SD` for search depth) can be
-  implemented as `XS` etc.
+  Protocol features (e.g. `set depth` for search depth) can be implemented
+  as `XS` etc.
 
 Comparison with alternatives:
 
