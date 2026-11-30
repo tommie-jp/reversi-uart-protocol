@@ -1,6 +1,6 @@
 # NBoard Protocol 概要
 
-2026-04-22
+2026-04-22（2026-12-01 に本書の列を RUP v0.2 に合わせて更新）
 
 作成者: [tommie.jp](https://tommie.jp)
 
@@ -63,14 +63,14 @@ Zebra など主要なエンジンはほぼ全て NBoard Protocol に対応して
 
 | 項目 | 本書（UART） | NBoard Protocol |
 | ---- | ------------ | --------------- |
-| トランスポート | UART（物理シリアル） | stdin/stdout（パイプ） |
+| トランスポート | UART（物理シリアル）。同じ行をネットワークでも運べる | stdin/stdout（パイプ） |
 | 対象 | 自作 CPU ハード（FPGA / MCU / 等） | ソフトウェアエンジン |
 | 局面入力 | `BO...` 64 文字 row-major | GGF 形式（テキスト） |
 | 着手通知 | `MOf5` | `move f5` / `=== f5` |
-| Ping | `PI` / `PO` | `ping n` / `pong n` |
-| バージョン問い合わせ | `VE` / `VE<名前>` | `nboard <version>` |
-| 思考深度の指定 | なし（CPU 任せ） | `set depth <n>` で指定可 |
-| 進捗通知 | なし | `status` / `nodestats` あり |
+| Ping | `PI` / `+PI` | `ping n` / `pong n` |
+| バージョン問い合わせ | `VE` / `+VE<NN>[<名前>]` | `nboard <version>` |
+| 思考深度の指定 | 公式コマンドなし。拡張の推奨スロット `XS<n>` で指定できる（任意） | `set depth <n>` で指定可 |
+| 進捗通知 | `ST` / `NC`（任意） | `status` / `nodestats` あり |
 | 終局通知 | `EB` / `EW` / `ED` | GGF に埋め込む（明示コマンドなし） |
 
 ## 6. CPU 対戦に使えるか
