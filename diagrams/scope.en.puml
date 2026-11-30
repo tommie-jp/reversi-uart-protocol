@@ -6,6 +6,7 @@ skinparam rankdir TB
 skinparam ArrowColor black
 
 skinparam rectangle {
+    BackgroundColor<<net>> #F5F5F5
     BackgroundColor<<PC>> #F5F5F5
     BackgroundColor<<scope>> #FFCDD2
     BorderColor<<scope>> #C62828
@@ -13,6 +14,10 @@ skinparam rectangle {
     BackgroundColor<<phy>> #F5F5F5
     BackgroundColor<<cpu>> #F5F5F5
     BackgroundColor<<out>> #E0E0E0
+}
+
+rectangle "Network segment (out of scope, server-side implementation dependent)" as net <<net>> {
+  rectangle "Match server\n(TCP / WebSocket / TLS, authentication, matchmaking)" as netsrv <<out>>
 }
 
 rectangle "PC side (out of scope, free implementation)" as server <<PC>> {
@@ -33,6 +38,7 @@ rectangle "CPU side (out of scope, free implementation)" as cpu <<cpu>> {
   rectangle "Custom CPU\n(FPGA / MCU / discrete / etc.)" as mycpu <<out>>
 }
 
+net -down-> server : carries RUP lines unchanged (optional)
 server -down-> scope
 scope -down-> phy
 phy -down-> cpu

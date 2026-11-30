@@ -6,6 +6,7 @@ skinparam rankdir TB
 skinparam ArrowColor black
 
 skinparam rectangle {
+    BackgroundColor<<net>> #F5F5F5
     BackgroundColor<<PC>> #F5F5F5
     BackgroundColor<<scope>> #FFCDD2
     BorderColor<<scope>> #C62828
@@ -13,6 +14,10 @@ skinparam rectangle {
     BackgroundColor<<phy>> #F5F5F5
     BackgroundColor<<cpu>> #F5F5F5
     BackgroundColor<<out>> #E0E0E0
+}
+
+rectangle "ネットワーク区間（範囲外・サーバ側の実装依存）" as net <<net>> {
+  rectangle "対戦サーバ\n（TCP / WebSocket / TLS、認証、対戦の組み合わせ）" as netsrv <<out>>
 }
 
 rectangle "PC 側（範囲外・実装自由）" as server <<PC>> {
@@ -33,6 +38,7 @@ rectangle "CPU 側（範囲外・実装自由）" as cpu <<cpu>> {
   rectangle "自作 CPU\n（FPGA / MCU / ディスクリート / etc.)" as mycpu <<out>>
 }
 
+net -down-> server : RUP の行をそのまま運ぶ（任意）
 server -down-> scope
 scope -down-> phy
 phy -down-> cpu
