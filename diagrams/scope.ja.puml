@@ -3,17 +3,28 @@ title 本書のスコープ（UART プロトコル仕様の適用範囲）
 
 skinparam shadowing false
 skinparam rankdir TB
-skinparam ArrowColor black
+skinparam ArrowColor #3A4A42
+skinparam ArrowThickness 2
+skinparam defaultFontColor #1A1F1C
 
+' Readable on white and on the slides' paper: dark text, light fills,
+' darker borders. Out of scope = neutral, in scope = red frame + yellow.
 skinparam rectangle {
-    BackgroundColor<<net>> #F5F5F5
-    BackgroundColor<<PC>> #F5F5F5
-    BackgroundColor<<scope>> #FFCDD2
+    FontColor #1A1F1C
+    BorderColor #5F7468
+    BorderThickness 1.5
+    BackgroundColor<<net>> #FFFFFF
+    BackgroundColor<<PC>> #FFFFFF
+    BackgroundColor<<phy>> #FFFFFF
+    BackgroundColor<<cpu>> #FFFFFF
+    BackgroundColor<<out>> #EAF1EC
+    BorderColor<<out>> #7C8F84
+    BackgroundColor<<scope>> #FDECEC
     BorderColor<<scope>> #C62828
     BorderThickness<<scope>> 2
-    BackgroundColor<<phy>> #F5F5F5
-    BackgroundColor<<cpu>> #F5F5F5
-    BackgroundColor<<out>> #E0E0E0
+    FontColor<<scope>> #8E1B1B
+    BackgroundColor<<in>> #FFF4C2
+    BorderColor<<in>> #A8820F
 }
 
 rectangle "ネットワーク区間（範囲外・サーバ側の実装依存）" as net <<net>> {

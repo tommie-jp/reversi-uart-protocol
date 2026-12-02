@@ -294,7 +294,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ## 規定する範囲は、赤い枠の中だけ
 
-![w:1150](../diagrams/scope-wide.ja.png)
+[![w:1150](../diagrams/scope-wide.ja.png)][fig-scope]
 
 - **赤い枠**: RUP が規定する範囲。メッセージの書式とリンク層
 - **灰色の枠**: 範囲外。物理層（変換器・電圧・コネクタ）と PC 側ソフトは、作る人が決める
@@ -416,7 +416,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 <div class="cols-wide">
 <div>
 
-![w:620](../diagrams/state-external-cpu.ja.png)
+[![w:620](../diagrams/state-external-cpu.ja.png)][fig-state]
 
 </div>
 <div>
@@ -614,3 +614,5 @@ Issue・PR・実装報告をお待ちしています
 [kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
 [review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
 [nboard]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/NBoard-Protocol%E6%A6%82%E8%A6%81.md
+[fig-scope]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/scope-wide.ja.png
+[fig-state]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/state-external-cpu.ja.png

@@ -4,20 +4,30 @@ left to right direction
 hide stereotype
 
 skinparam shadowing false
-skinparam ArrowColor black
+skinparam ArrowColor #3A4A42
+skinparam ArrowThickness 2
+skinparam defaultFontColor #1A1F1C
 skinparam defaultFontSize 18
 skinparam rectangleFontSize 18
 
+' Readable on white and on the slides' paper: dark text, light fills,
+' darker borders. Out of scope = neutral, in scope = red frame + yellow.
 skinparam rectangle {
-    BackgroundColor<<net>> #F5F5F5
-    BackgroundColor<<PC>> #F5F5F5
-    BackgroundColor<<scope>> #FFCDD2
+    FontColor #1A1F1C
+    BorderColor #5F7468
+    BorderThickness 1.5
+    BackgroundColor<<net>> #FFFFFF
+    BackgroundColor<<PC>> #FFFFFF
+    BackgroundColor<<phy>> #FFFFFF
+    BackgroundColor<<cpu>> #FFFFFF
+    BackgroundColor<<out>> #EAF1EC
+    BorderColor<<out>> #7C8F84
+    BackgroundColor<<scope>> #FDECEC
     BorderColor<<scope>> #C62828
     BorderThickness<<scope>> 3
-    BackgroundColor<<phy>> #F5F5F5
-    BackgroundColor<<cpu>> #F5F5F5
-    BackgroundColor<<out>> #E0E0E0
-    BackgroundColor<<in>> #FFF9C4
+    FontColor<<scope>> #8E1B1B
+    BackgroundColor<<in>> #FFF4C2
+    BorderColor<<in>> #A8820F
 }
 
 rectangle "Network segment\n(out of scope, server side)" as net <<net>> {

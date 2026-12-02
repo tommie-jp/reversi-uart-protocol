@@ -1,10 +1,27 @@
 @startuml
 title External CPU UART protocol - CPU-side state diagram (example)
 
+skinparam shadowing false
+skinparam defaultFontColor #1A1F1C
+skinparam ArrowColor #3A4A42
+skinparam ArrowFontColor #1A1F1C
+skinparam ArrowThickness 1.5
+skinparam TitleFontColor #0E2418
+
+' Readable on white and on the slides' paper: dark text and lines,
+' light fills per state group.
 skinparam state {
-    BackgroundColor<<boot>> #E8F5E9
-    BackgroundColor<<idle>> #E3F2FD
-    BackgroundColor<<play>> #FFF3E0
+    FontColor #0E2418
+    AttributeFontColor #1A1F1C
+    BorderColor #3A4A42
+    BackgroundColor<<boot>> #DDF0E0
+    BackgroundColor<<idle>> #DCEBFA
+    BackgroundColor<<play>> #FDEBD3
+}
+skinparam note {
+    BackgroundColor #FFF4C2
+    BorderColor #A8820F
+    FontColor #1A1F1C
 }
 
 ' === State definitions ===
