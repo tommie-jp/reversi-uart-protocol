@@ -17,9 +17,21 @@ no programming language and no test framework.
 - Section numbers (§) refer to [README.md](../README.md)
 
 > This folder holds data only. The program that runs the vectors (the runner) is
-> not included; it will live in rup-tools. For the background, see
+> not included; use `rup check` in rup-tools (see below). For the background, see
 > [対応ツール検討.md](https://github.com/tommie-jp/rup-tools/blob/main/docs/対応ツール検討.md)
 > in rup-tools (Japanese).
+
+## Testing a CPU
+
+`rup check` in [rup-tools](https://github.com/tommie-jp/rup-tools) runs these
+vectors against a CPU on a serial port, and reports each violation with its
+section (§) and the bytes exchanged. It has not been tried on a real CPU yet.
+Installing it as below needs [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv tool install git+https://github.com/tommie-jp/rup-tools
+rup check /dev/ttyUSB0 --baud 115200
+```
 
 ## Example
 
@@ -148,7 +160,8 @@ A runner must follow these rules.
 
 The following cannot be written as vectors, because what to send depends on the
 CPU's responses, or because they need an action outside the UART. A runner
-implements them as code.
+implements them as code. `rup check` covers the first and the last, but not
+`RE` / `RS`.
 
 - Every move the CPU plays through a whole game is legal
 - The `RE` flow (recovery from a reset) and the `RS` flow (recovery from a

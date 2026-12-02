@@ -13,9 +13,21 @@
 - 節番号（§）は [README.ja.md](../README.ja.md) のもの
 
 > このフォルダにあるのはデータだけで、ベクタを流すプログラム（実行器）は含まない。
-> 実行器は rup-tools で作る予定。経緯は、同じリポジトリの
+> 実行器には rup-tools の `rup check` を使う（下を参照）。経緯は、同じリポジトリの
 > [対応ツール検討.md](https://github.com/tommie-jp/rup-tools/blob/main/docs/対応ツール検討.md)
 > を参照。
+
+## CPU を試験する
+
+[rup-tools](https://github.com/tommie-jp/rup-tools) の `rup check` は、
+シリアルポートにつないだ CPU にこのベクタを流し、違反ごとに根拠の節（§）と
+やりとりしたバイト列を報告する。実機の CPU では、まだ試していない。
+下の手順でのインストールには [uv](https://docs.astral.sh/uv/) が要る。
+
+```bash
+uv tool install git+https://github.com/tommie-jp/rup-tools
+rup check /dev/ttyUSB0 --baud 115200
+```
 
 ## 例
 
@@ -131,7 +143,8 @@
 ## ベクタで調べていないこと
 
 次のものは、送る内容が CPU の応答で変わるか、UART の外からの操作が要るので、
-ベクタでは書けない。実行器の側でコードとして書く。
+ベクタでは書けない。実行器の側でコードとして書く。`rup check` は 1 つ目と 3 つ目を調べ、
+`RE` と `RS` は調べない。
 
 - 1 局を通して、CPU の着手がすべて合法手であること
 - `RE`（リセットからの復帰）と `RS`（盤面乖離からの復帰）の流れ（§13）
