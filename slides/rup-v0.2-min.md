@@ -206,7 +206,8 @@ style: |
   /* Appendix pages (class: book appendix): one diagram per page, as large as
      the page allows; the body figures link here so it works offline. */
   section.book.appendix .appendix-fig { text-align: center; margin: 4px 0 0; }
-  section.book.appendix .appendix-fig img { max-width: 100%; max-height: 560px; }
+  /* Fill the page height; object-fit keeps the aspect ratio when the width limits it. */
+  section.book.appendix .appendix-fig img { height: 540px; width: auto; max-width: 100%; object-fit: contain; }
   section.book.appendix .appendix-qr img { height: 440px; image-rendering: pixelated; }
   /* The back / GitHub links sit in the bottom margin, so the figure gets the height. */
   section.book.appendix > p {
