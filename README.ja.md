@@ -1,5 +1,7 @@
 # リバーシ UART プロトコル仕様（ドラフト v0.2）
 
+![リバーシ UART プロトコル (RUP): 自作 CPU と PC を UART でつないでリバーシを対局させる](doc/images/social-preview.png)
+
 [English](README.md) | [日本語](README.ja.md)
 
 2026-12-01

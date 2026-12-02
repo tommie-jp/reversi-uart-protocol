@@ -1,5 +1,7 @@
 # Reversi UART Protocol Specification (Draft v0.2)
 
+![Reversi UART Protocol (RUP): a homebrew CPU and a PC playing Reversi over UART](doc/images/social-preview.png)
+
 [English](README.md) | [日本語](README.ja.md)
 
 2026-12-01

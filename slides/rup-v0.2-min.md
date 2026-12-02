@@ -11,6 +11,20 @@ footer: RUP ドラフト v0.2 最小実装ガイド ／ 正式な仕様は READM
 ---
 
 <!-- markdownlint-disable MD025 MD033 -->
+<!-- _paginate: false -->
+<!-- _footer: "" -->
+
+<style scoped>
+section {
+  padding: 0;
+  background: linear-gradient(135deg, #10261b, #07110c);
+}
+</style>
+
+![bg contain](../doc/images/social-preview.png)
+
+---
+
 <!-- _class: title -->
 <!-- _paginate: false -->
 <!-- _footer: "" -->
