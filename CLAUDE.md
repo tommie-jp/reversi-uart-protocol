@@ -9,7 +9,9 @@ Reversi UART Protocol (RUP) — UART 上のリバーシ通信プロトコル仕�
 - `diagrams/` — PlantUML ソースと生成 PNG
   - `<name>.en.puml` → `<name>.en.png`（英語版）
   - `<name>.ja.puml` → `<name>.ja.png`（日本語版）
-- `検討事項.md` / `設計レビュー.md` / `NBoard-*.md` — 検討資料
+- `docs/` — 検討資料（`検討事項.md` / `設計レビュー.md` / `NBoard-*.md`）とイメージ画像（`docs/images/`）
+- `doc/` — 2026-12-02 に `docs/` へ改名した古いフォルダ。配布済みの PDF などの古い URL のために、
+  「移動しました」の案内のページと画像の写しだけを残している。**編集しない**
 
 ## 編集時の注意
 
@@ -28,12 +30,12 @@ Reversi UART Protocol (RUP) — UART 上のリバーシ通信プロトコル仕�
   資料を直したら **z を +1** する（例: v0.2.1 → v0.2.2）。
   RUP の版が上がったら x.y を合わせ、z は 1 から数え直す
 
-## イメージ画像 (`doc/images/`)
+## イメージ画像 (`docs/images/`)
 
 - `social-preview.png`（英）と `social-preview.ja.png`（日）は、
   `gen_social_preview.py` で SVG と PNG を作る（PNG は Chrome の headless で書き出す）
 - 画像の中に RUP の版が 2 か所ある（タグ「Draft v0.2」と端末の「> +VE02」）。
-  **RUP の版が上がったら作り直す**: `python3 doc/images/gen_social_preview.py --version 0.3`
+  **RUP の版が上がったら作り直す**: `python3 docs/images/gen_social_preview.py --version 0.3`
 - 資料の版（z）を上げるだけなら作り直さなくてよい
 
 ## やってはいけないこと

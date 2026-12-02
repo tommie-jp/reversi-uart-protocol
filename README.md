@@ -1,6 +1,6 @@
 # Reversi UART Protocol Specification (Draft v0.2)
 
-![Reversi UART Protocol (RUP): a homebrew CPU and a PC playing Reversi over UART](doc/images/social-preview.png)
+![Reversi UART Protocol (RUP): a homebrew CPU and a PC playing Reversi over UART](docs/images/social-preview.png)
 
 [English](README.md) | [日本語](README.ja.md)
 
@@ -381,7 +381,7 @@ fall back to `-00` (Generic) when the cause cannot be pinned down.
 | `02` | Lowercase command | lowercase command (`pi\r\n`, `Pi\r\n`, etc., §5) |
 | `03` | Line ending violation | non-CR+LF line ending (LF alone `PI\n`, CR alone `PI\r`, `PI\r\r\n`, etc., §5.2) |
 | `04` | Invalid coordinate format | `MOz9`, `MO9d`, `MOD3`, etc. (§8) |
-| `05` | Illegal move | move that is not legal under the current board (see [open-issues §2](doc/検討事項.md#2-無効な着手--不正応答への対応)) |
+| `05` | Illegal move | move that is not legal under the current board (see [open-issues §2](docs/検討事項.md#2-無効な着手--不正応答への対応)) |
 | `06` | Invalid protocol state | a receive that §12 forbids in the current state (e.g. `SB` mid-game) |
 | `07` | Invalid character | receipt of a disallowed byte (tab, DEL, control character, 0x80 or above; §5) |
 | `08` - `29` | Reserved | for future spec versions (v0.3+) |
@@ -772,13 +772,13 @@ Comparison with alternatives:
 ## 15. Open Issues
 
 Unresolved issues during the draft phase are tracked in a separate file:
-[open-issues.md (検討事項.md)](doc/検討事項.md). Implementer feedback is welcome.
+[open-issues.md (検討事項.md)](docs/検討事項.md). Implementer feedback is welcome.
 
 ## 16. Design Review
 
 Review notes from four perspectives (custom CPU author / FPGA designer /
 Reversi player / PC-side implementer) live in a separate file:
-[design-review.md (設計レビュー.md)](doc/設計レビュー.md).
+[design-review.md (設計レビュー.md)](docs/設計レビュー.md).
 
 ## 17. Possible Future Additions
 
@@ -791,7 +791,7 @@ compatibility with other protocols.
 - **Note Thor notation compatibility in §8**: stating that the `f5` part of
   `MOf5` matches the coordinate notation of the Thor games database (WOF
   official) would help with replay/analysis interop.
-- **Add "automatic opening-name detection" to [open-issues](doc/検討事項.md)**:
+- **Add "automatic opening-name detection" to [open-issues](docs/検討事項.md)**:
   whether to include this in scope. The likely conclusion is "PC-side
   feature" (the CPU does not need to know opening names), but explicitly
   mentioning it once avoids re-litigating the design later.
@@ -799,10 +799,10 @@ compatibility with other protocols.
   e.g. 30-min sudden-death and Fischer increment, but this document only
   defines per-move timeout; whole-game time management is a PC-side / rules-
   layer concern.
-- **Add "Thor-format game export" to [open-issues](doc/検討事項.md)**: whether
+- **Add "Thor-format game export" to [open-issues](docs/検討事項.md)**: whether
   this protocol's results should be converted to Thor format and stored on
   the PC. Where to draw the line between CPU and PC.
-- **★ Stronger NBoard Protocol compatibility** (details in [NBoard互換性検討.md](doc/NBoard互換性検討.md))
+- **★ Stronger NBoard Protocol compatibility** (details in [NBoard互換性検討.md](docs/NBoard互換性検討.md))
   - ✅ **Already reflected**: `ST<text>\r\n` (STATUS), `NC<nodes>,<ms>\r\n`
     (NODESTATS), the 2-digit protocol version in `+VE<NN>` (`ST` / `NC` are
     optional CPU-side features)

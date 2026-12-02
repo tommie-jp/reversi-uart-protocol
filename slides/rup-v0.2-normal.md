@@ -98,7 +98,7 @@ style: |
   table.board td.w { background: #fff; }
   table.board td.m { background: #fefcbf; }
 
-  /* Book-cover style title page (class: cover). Colours follow doc/images/social-preview. */
+  /* Book-cover style title page (class: cover). Colours follow docs/images/social-preview. */
   section.cover {
     padding: 0;
     color: #f2f5f3;
@@ -258,7 +258,7 @@ style: |
 <!-- _footer: "" -->
 
 <div class="cover-art">
-<img src="../doc/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
+<img src="../docs/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
 </div>
 
 <div class="cover-text">
@@ -269,7 +269,7 @@ style: |
 <img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
 tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </p>
-<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.2 ／ 2026-12-02</p>
+<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.3 ／ 2026-12-02</p>
 <!-- markdownlint-disable MD013 -->
 <p class="cover-note"><strong>この資料は正式な仕様書ではありません。</strong>概要を説明するためのものです。正式な仕様は
 <a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md">README.ja.md</a>
@@ -755,7 +755,7 @@ FPGA の通信でよく使う作り方で、PC が始め、CPU は受けた行�
 
 - FPGA 実装者のための明文化（`NC` の省略推奨、`ST` の長さ制限、LSB first など）も検討中
 - 変えないと決めたもの: `BO` の短縮形、座標のバイナリ化、ボーレートの固定
-- 詳しくは [`doc/検討事項.md`][kentou]
+- 詳しくは [`docs/検討事項.md`][kentou]
 
 ---
 
@@ -771,8 +771,8 @@ FPGA の通信でよく使う作り方で、PC が始め、CPU は受けた行�
 **[github.com/tommie-jp/reversi-uart-protocol](https://github.com/tommie-jp/reversi-uart-protocol)**
 
 - [`README.ja.md`][readme-ja] ／ [`README.md`][readme-en]: **正式な仕様**（日本語 ／ 英語）
-- [`doc/検討事項.md`][kentou]: 未確定の項目
-- [`doc/設計レビュー.md`][review]: 4 つの立場からのレビュー
+- [`docs/検討事項.md`][kentou]: 未確定の項目
+- [`docs/設計レビュー.md`][review]: 4 つの立場からのレビュー
 
 Issue・PR・実装報告をお待ちしています
 
@@ -957,9 +957,9 @@ GUI → エンジン
 [min]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf
 [readme-ja]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md
 [readme-en]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.md
-[kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
-[review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
-[nboard]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/NBoard-Protocol%E6%A6%82%E8%A6%81.md
+[kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
+[review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
+[nboard]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/NBoard-Protocol%E6%A6%82%E8%A6%81.md
 [fig-scope]: #fig-scope
 [fig-state]: #fig-state
 [gh-scope]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/scope-wide.ja.png

@@ -98,7 +98,7 @@ style: |
   table.board td.w { background: #fff; }
   table.board td.m { background: #fefcbf; }
 
-  /* Book-cover style title page (class: cover). Colours follow doc/images/social-preview. */
+  /* Book-cover style title page (class: cover). Colours follow docs/images/social-preview. */
   section.cover {
     padding: 0;
     color: #f2f5f3;
@@ -258,7 +258,7 @@ style: |
 <!-- _footer: "" -->
 
 <div class="cover-art">
-<img src="../doc/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
+<img src="../docs/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
 </div>
 
 <div class="cover-text">
@@ -269,7 +269,7 @@ style: |
 <img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
 tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </p>
-<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.2 ／ 2026-12-02</p>
+<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.3 ／ 2026-12-02</p>
 <!-- markdownlint-disable MD013 -->
 <p class="cover-note">この資料は必須コマンドだけを説明します。正式な仕様は
 <a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md">README.ja.md</a>

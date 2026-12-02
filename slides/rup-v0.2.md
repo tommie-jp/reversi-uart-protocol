@@ -98,7 +98,7 @@ style: |
   table.board td.w { background: #fff; }
   table.board td.m { background: #fefcbf; }
 
-  /* Book-cover style title page (class: cover). Colours follow doc/images/social-preview. */
+  /* Book-cover style title page (class: cover). Colours follow docs/images/social-preview. */
   section.cover {
     padding: 0;
     color: #f2f5f3;
@@ -260,7 +260,7 @@ style: |
 <style scoped>h1.cover-title span { font-size: 44px; }</style>
 
 <div class="cover-art">
-<img src="../doc/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
+<img src="../docs/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
 </div>
 
 <div class="cover-text">
@@ -271,7 +271,7 @@ style: |
 <img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
 tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </p>
-<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.2 ／ 2026-12-01</p>
+<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.3 ／ 2026-12-01</p>
 <!-- markdownlint-disable MD013 -->
 <p class="cover-note"><strong>新しい版があります。</strong>初めて実装する方は
 <a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf">rup-v0.2-min.pdf</a>
@@ -707,8 +707,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 **[github.com/tommie-jp/reversi-uart-protocol](https://github.com/tommie-jp/reversi-uart-protocol)**
 
 - [`README.ja.md`][readme-ja] ／ [`README.md`][readme-en]: 仕様本文（日本語 ／ 英語）
-- [`doc/検討事項.md`][kentou]: 未確定の項目
-- [`doc/設計レビュー.md`][review]: 4 つの立場からのレビュー
+- [`docs/検討事項.md`][kentou]: 未確定の項目
+- [`docs/設計レビュー.md`][review]: 4 つの立場からのレビュー
 
 Issue・PR・実装報告をお待ちしています
 
@@ -838,8 +838,8 @@ Issue・PR・実装報告をお待ちしています
 
 [readme-ja]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md
 [readme-en]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.md
-[kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
-[review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
+[kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
+[review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
 [fig-scope]: #fig-scope
 [fig-setup]: #fig-setup
 [fig-minimal]: #fig-minimal
