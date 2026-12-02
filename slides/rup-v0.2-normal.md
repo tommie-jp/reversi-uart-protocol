@@ -206,10 +206,12 @@ style: |
   /* Appendix pages (class: book appendix): one diagram per page, as large as
      the page allows; the body figures link here so it works offline. */
   section.book.appendix .appendix-fig { text-align: center; margin: 4px 0 0; }
-  section.book.appendix .appendix-fig img { max-width: 100%; max-height: 500px; }
+  section.book.appendix .appendix-fig img { max-width: 100%; max-height: 560px; }
   section.book.appendix .appendix-qr img { height: 440px; image-rendering: pixelated; }
+  /* The back / GitHub links sit in the bottom margin, so the figure gets the height. */
   section.book.appendix > p {
-    margin: 10px 0 0; text-align: right; font-size: 18px; color: var(--muted);
+    position: absolute; right: 64px; bottom: 14px; margin: 0;
+    font-size: 16px; color: var(--muted);
   }
   section.book li::marker { color: var(--gold); }
   section.book ol li::marker { font-family: var(--serif); font-weight: 700; }
@@ -381,6 +383,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
+<a name="prior-nboard"></a>
+
 ## 先行事例: NBoard Protocol
 
 <div class="cols">
@@ -390,6 +394,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 - 1 行 1 コマンド、改行は LF。エンジンを子プロセスで起動し、標準入出力でやり取りする
 - 物理的なシリアル（UART）や自作 CPU は想定していない
 - RUP は書式の考え方を手本にしつつ、UART と自作 CPU 向けに作り直した
+- 詳しくは [NBoard Protocol 概要][nboard]
 
 </div>
 <div>
@@ -448,7 +453,7 @@ GUI → エンジン
 
 <a name="src-nboard"></a>
 
-書式と意味の一覧は[付録 C](#fig-nboard)。
+書式と意味の一覧は[付録 D](#fig-nboard)。
 コマンドは Edax 4.7 の実装で確かめた（[src/nboard.c][edax-nboard]）
 
 </div>
@@ -461,6 +466,8 @@ GUI → エンジン
 # 2. 任意の機能
 
 ---
+
+<a name="src-rupcmd"></a>
 
 ## 必須でないコマンドは、必要になってから足す
 
@@ -477,7 +484,8 @@ GUI → エンジン
 | `X*` | PC → CPU | 製作者が自由に決める拡張クエリ。CPU は `+X*` で返す |
 
 <p class="note"><code>BO</code> を受ける CPU は、RX バッファを 80 バイト以上にする
-（<code>BO</code> の行は 68 バイト）。どれも実装しなくても適合する。</p>
+（<code>BO</code> の行は 68 バイト）。どれも実装しなくても適合する。
+全コマンドの一覧は<a href="#fig-rupcmd">付録 A</a>。</p>
 
 ---
 
@@ -493,8 +501,7 @@ GUI → エンジン
 - 強制力はない。CPU どうしで揃えると、PC 側のツールを共通にできる
 - `XH` は手だけを返し、評価値は返さない。FPGA で評価値を 10 進に直す負担を避けるため
 - 対応しない `X*` を受けた CPU は、応答せずに捨てる
-- **NBoard** は、リバーシのエンジン（Edax など）と GUI をつなぐテキストのプロトコル。
-  RUP の `XS`・`XH` と `ST`・`NC` は、NBoard のコマンドを手本にした（[NBoard Protocol 概要][nboard]）
+- `XS`・`XH` は NBoard のコマンドを手本にした（[先行事例](#prior-nboard)）
 
 ---
 
@@ -703,9 +710,72 @@ Issue・PR・実装報告をお待ちしています
 
 <!-- _class: book appendix -->
 
+<style scoped>
+table { font-size: 16px; }
+th, td { padding: 4px 10px; }
+td:first-child { white-space: nowrap; }
+section > div p { margin: 0 0 4px; font-size: 20px; }
+</style>
+
+<a name="fig-rupcmd"></a>
+
+## 付録 A　RUP のコマンド一覧
+
+<div class="cols">
+<div>
+
+PC → CPU
+
+| 書式 | 必須 | 意味 |
+| --- | --- | --- |
+| `SB` | ✔ | 対局開始。CPU は黒（先手） |
+| `SW` | ✔ | 対局開始。CPU は白（後手） |
+| `MOd3` | ✔ | 相手が d3 に置いた |
+| `PA` | ✔ | 相手がパスした |
+| `BO<64 文字>` | | 局面をまとめて渡す |
+| `EB` `EW` `ED` | ✔ | 終局（黒勝ち・白勝ち・引き分け） |
+| `VE` | ✔ | 版の問い合わせ。`+VE` で返す |
+| `PI` | ✔ | 生存確認。`+PI` で返す |
+| `CA` | | 対応コマンドの問い合わせ |
+| `X*[<引数>]` | | 製作者が決める拡張クエリ |
+
+✔ は必須。行末はすべて `\r\n`。
+正式な定義は [README.ja.md §7][readme-ja]
+
+[← 本文に戻る](#src-rupcmd)
+
+</div>
+<div>
+
+CPU → PC
+
+| 書式 | 必須 | 意味 |
+| --- | --- | --- |
+| `MOd3` | ✔ | d3 に置く |
+| `PA` | ✔ | パスする |
+| `EN` | | 投了する |
+| `RE` | | 起動した。直前の指示を送り直して |
+| `RS` | | 盤面がずれた。盤面を送り直して |
+| `BS<64 文字>` | | CPU が持つ盤面の報告 |
+| `ST<文>` | | 思考中の状態 |
+| `NC<ノード数>,<ミリ秒>` | | 探索の統計 |
+| `+PI` | ✔ | `PI` への応答 |
+| `+VE<NN>[<名前>]` | ✔ | `VE` への応答。`NN` は版（`02`） |
+| `+CA <一覧>` | | `CA` への応答（`CA` に対応するとき） |
+| `+X*[<データ>]` | | 拡張クエリへの応答 |
+| `+<コマンド>` | | 通知への任意の応答。PC は捨てる |
+| `-<NN>[ <理由>]` | ✔ | 違反を受けたときのエラー応答 |
+
+</div>
+</div>
+
+---
+
+<!-- _class: book appendix -->
+
 <a name="fig-scope"></a>
 
-## 付録 A　規定する範囲の図
+## 付録 B　規定する範囲の図
 
 <div class="appendix-fig">
 
@@ -721,7 +791,7 @@ Issue・PR・実装報告をお待ちしています
 
 <a name="fig-state"></a>
 
-## 付録 B　CPU 側の状態遷移図
+## 付録 C　CPU 側の状態遷移図
 
 <div class="appendix-fig">
 
@@ -737,7 +807,7 @@ Issue・PR・実装報告をお待ちしています
 
 <a name="fig-nboard"></a>
 
-## 付録 C　NBoard のコマンド一覧
+## 付録 D　NBoard のコマンド一覧
 
 <style scoped>
 table { font-size: 17px; }
@@ -792,7 +862,7 @@ GUI → エンジン
 
 <a name="fig-qr"></a>
 
-## 付録 D　GitHub リポジトリの QR コード
+## 付録 E　GitHub リポジトリの QR コード
 
 <div class="appendix-fig appendix-qr">
 
