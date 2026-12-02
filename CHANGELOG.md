@@ -152,6 +152,10 @@ PC 側パーサの変更点:
 - 各 `.puml` の `@startuml NAME` 行を裸の `@startuml` に統一（出力名を入力ファイル名から自動導出）
 - 旧パスへの直リンクは破壊される。再生成は `cd diagrams && plantuml -tpng *.puml`
 - 紹介スライド (Marp) を `slides/` に追加
+- スライドを読む人ごとに 2 本へ分けた版を追加（従来の `rup-v0.2.pdf` も残す）
+  - `rup-v0.2-min.pdf`: 最小実装ガイド。必須コマンドだけ
+  - `rup-v0.2-normal.pdf`: 解説編。任意の機能・異常系・ネットワーク対戦の概要
+  - 作り直しは `slides/build.sh`（テーマは `slides/rup-theme.css`）
 
 ### 記述の食い違いを修正
 
