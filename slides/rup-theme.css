@@ -1,5 +1,5 @@
 /* @theme rup */
-/* Shared Marp theme for rup-v0.2-min.md and rup-v0.2-normal.md. */
+/* Shared design for the v0.2 decks. sync-style.py copies it into each .md. */
 
 @import 'default';
 /* Noto Sans Mono from Google Fonts, so the PDF (WSL) and the VS Code preview
