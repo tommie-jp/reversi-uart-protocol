@@ -187,6 +187,9 @@ section.book td { background: #fffefb; border-color: var(--rule); }
 section.book tr:nth-child(2n) td { background: #faf7ef; }
 section.book th code { background: rgba(255, 255, 255, 0.15); color: #f2f5f3; }
 section.book .note { color: var(--muted); }
+/* Diagrams are PlantUML PNGs on white. Multiply them onto the paper so the
+   white turns into the paper colour and the lines and boxes stay as drawn. */
+section.book img { mix-blend-mode: multiply; }
 section.book li::marker { color: var(--gold); }
 section.book ol li::marker { font-family: var(--serif); font-weight: 700; }
 /* Parts that carry their own colours. */
