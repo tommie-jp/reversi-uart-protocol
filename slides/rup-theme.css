@@ -2,9 +2,17 @@
 /* Shared Marp theme for rup-v0.2-min.md and rup-v0.2-normal.md. */
 
 @import 'default';
+/* Noto Sans Mono from Google Fonts, so the PDF (WSL) and the VS Code preview
+   (Windows, no DejaVu Sans Mono) draw code with the same font. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;700&display=swap');
 
 section {
-  font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  /* Same design on both sides: the CJK names on Linux, the JP names on Windows. */
+  --sans: "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  --serif: "Noto Serif CJK JP", "Noto Serif JP", serif;
+  /* Japanese inside code falls through to Noto Sans, which both sides have. */
+  --mono: "Noto Sans Mono", "Noto Sans CJK JP", "Noto Sans JP", monospace;
+  font-family: var(--sans);
   font-size: 26px;
   padding: 48px 64px;
   color: #1a202c;
@@ -12,6 +20,7 @@ section {
 
 h1 { font-size: 40px; color: #2b6cb0; }
 h2 { font-size: 34px; color: #2b6cb0; border-bottom: 3px solid #2b6cb0; padding-bottom: 4px; }
+code, pre { font-family: var(--mono); }
 code { font-size: 0.9em; }
 pre { font-size: 20px; line-height: 1.35; }
 table { font-size: 21px; }
@@ -59,7 +68,7 @@ section.chapter h1 { color: #fff; font-size: 48px; }
 .conn .bridge { background: #ffe8ec; border-color: #c53030; }
 .conn .pc { background: #e3f2fd; border-color: #2b6cb0; }
 .conn .port {
-  font-family: monospace; font-size: 17px; font-weight: 400;
+  font-family: var(--mono); font-size: 17px; font-weight: 400;
   margin: 4px auto 0; padding: 0 6px; background: #fff; border-radius: 3px;
 }
 .conn .pc .port { margin: 0 auto 4px; }
@@ -100,7 +109,7 @@ section.cover a { color: #d7e6dd; }
 .cover-text { position: absolute; left: 620px; right: 64px; top: 40px; }
 .cover-text p { margin: 0; }
 .cover-label {
-  font-family: "DejaVu Sans Mono", monospace; font-size: 20px; letter-spacing: 0.18em;
+  font-family: var(--mono); font-size: 20px; letter-spacing: 0.18em;
   color: #c9a227; padding-bottom: 14px; border-bottom: 2px solid #c9a227; display: inline-block;
 }
 h1.cover-title {
@@ -141,19 +150,19 @@ section.book {
 section.book footer {
   top: 22px; bottom: auto; left: 64px; right: 64px;
   padding-bottom: 6px; border-bottom: 1px solid var(--gold);
-  font-family: "Noto Serif CJK JP", serif; font-size: 14px; letter-spacing: 0.08em;
+  font-family: var(--serif); font-size: 14px; letter-spacing: 0.08em;
   color: var(--muted);
 }
 /* Folio (page number), centred at the bottom between two short rules. */
 section.book::after {
   content: "— " attr(data-marpit-pagination) " —";
   left: 50%; right: auto; bottom: 16px; transform: translateX(-50%);
-  font-family: "Noto Serif CJK JP", serif; font-size: 16px; letter-spacing: 0.1em;
+  font-family: var(--serif); font-size: 16px; letter-spacing: 0.1em;
   color: var(--gold);
 }
 section.book h2 {
   position: relative; margin: 0 0 14px; padding: 0 0 8px 22px;
-  font-family: "Noto Serif CJK JP", serif; font-weight: 700; font-size: 34px;
+  font-family: var(--serif); font-weight: 700; font-size: 34px;
   color: var(--green); border-bottom: 1px solid var(--rule);
 }
 section.book h2::before {
@@ -161,7 +170,7 @@ section.book h2::before {
   background: var(--gold);
 }
 section.book h3 {
-  font-family: "Noto Serif CJK JP", serif; color: var(--green);
+  font-family: var(--serif); color: var(--green);
 }
 section.book strong { color: var(--green); }
 section.book a { color: var(--leaf); }
@@ -179,7 +188,7 @@ section.book tr:nth-child(2n) td { background: #faf7ef; }
 section.book th code { background: rgba(255, 255, 255, 0.15); color: #f2f5f3; }
 section.book .note { color: var(--muted); }
 section.book li::marker { color: var(--gold); }
-section.book ol li::marker { font-family: "Noto Serif CJK JP", serif; font-weight: 700; }
+section.book ol li::marker { font-family: var(--serif); font-weight: 700; }
 /* Parts that carry their own colours. */
 section.book table.board th { background: #e6efe9; color: var(--green); border-color: #2d3748; }
 section.book table.board td { background: #c6f6d5; border-color: #2d3748; }
@@ -203,12 +212,12 @@ section.book.chapter footer { display: none; }
 section.book.chapter::after { color: #c9a227; }
 section.book.chapter h1 {
   margin: 0; padding: 0 0 20px; display: inline-block;
-  font-family: "Noto Serif CJK JP", serif; font-weight: 700; font-size: 60px;
+  font-family: var(--serif); font-weight: 700; font-size: 60px;
   letter-spacing: 0.06em; color: #f2f5f3; border-bottom: 2px solid #c9a227;
 }
 section.book.chapter h1::before {
   content: "REVERSI UART PROTOCOL"; display: block; margin-bottom: 18px;
-  font-family: "DejaVu Sans Mono", monospace; font-size: 18px; font-weight: 400;
+  font-family: var(--mono); font-size: 18px; font-weight: 400;
   letter-spacing: 0.18em; color: #c9a227;
 }
 /* Closing page (class: book title): keep the paper look, centred vertically. */
