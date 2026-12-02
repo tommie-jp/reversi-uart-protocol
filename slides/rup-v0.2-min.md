@@ -11,27 +11,16 @@ footer: RUP ドラフト v0.2 最小実装ガイド ／ 正式な仕様は READM
 ---
 
 <!-- markdownlint-disable MD025 MD033 -->
-<!-- _paginate: false -->
-<!-- _footer: "" -->
-
-<style scoped>
-section {
-  padding: 0;
-  background: linear-gradient(135deg, #10261b, #07110c);
-}
-</style>
-
-![bg contain](../doc/images/social-preview.ja.png)
-
----
-
 <!-- _class: title -->
 <!-- _paginate: false -->
 <!-- _footer: "" -->
 
+<img class="title-image" src="../doc/images/social-preview.ja.png" alt="RUP のイメージ画像">
+
 # RUP 最小実装ガイド
 
-リバーシ UART プロトコル (RUP) を、自作 CPU に初めて実装する人へ
+リバーシ UART プロトコル (RUP) を、
+自作 CPU に初めて実装する人へ
 
 ドラフト v0.2 ／ 2026-12-02
 

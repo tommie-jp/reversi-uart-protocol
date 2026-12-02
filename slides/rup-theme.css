@@ -31,6 +31,7 @@ section.title h1 { font-size: 52px; }
 .title-qr p { margin: 0; }
 /* Keep the title-page notes clear of the QR code in the bottom-right corner. */
 section.title p.note { max-width: 920px; }
+.title-image { position: absolute; top: 56px; right: 64px; width: 500px; border-radius: 8px; }
 .avatar { height: 56px; border-radius: 50%; vertical-align: middle; margin-right: 12px; }
 
 section.chapter { justify-content: center; background: #2b6cb0; color: #fff; }
