@@ -111,10 +111,10 @@ h1.cover-title span { display: block; margin-top: 8px; font-size: 54px; line-hei
 .cover-sub { margin-top: 16px !important; font-size: 26px; color: #b7cfc1; }
 .cover-author { margin-top: 22px !important; font-size: 22px; color: #d7e6dd; display: flex; align-items: center; gap: 4px; }
 .cover-author .avatar { height: 44px; margin-right: 10px; }
-.cover-edition { margin-top: 6px !important; font-size: 18px; color: #8fae9c; }
-.cover-note { margin-top: 12px !important; font-size: 13px; line-height: 1.55; color: #6f8f7d; }
+.cover-edition { margin-top: 6px !important; font-size: 18px; color: #b7cfc1; }
+.cover-note { margin-top: 12px !important; font-size: 13px; line-height: 1.55; color: #a9c0b2; }
 .cover-obi {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+  position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
   display: flex; align-items: center; justify-content: space-between; padding: 0 64px;
   background: linear-gradient(90deg, #c9a227, #e0bb45); color: #10261b;
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
@@ -123,18 +123,18 @@ h1.cover-title span { display: block; margin-top: 8px; font-size: 54px; line-hei
 .obi-catch { font-size: 34px; font-weight: 900; letter-spacing: 0.04em; }
 .obi-sub { margin-top: 6px !important; font-size: 18px; font-weight: 500; }
 .obi-qr { display: flex; flex-direction: column; align-items: center; background: #fff; padding: 6px 6px 2px; border-radius: 6px; }
-.obi-qr img { width: 76px; height: 76px; }
-.obi-qr span { font-size: 11px; color: #10261b; }
+.obi-qr img { width: 108px; height: 108px; }
+.obi-qr span { font-size: 12px; color: #10261b; }
 
 /* Book-page style for content slides (class: book). Paper, running head and
    folio like a printed technical book; colours follow the cover. */
 section.book {
-  --ink: #1f2a24; --green: #10261b; --leaf: #1f7a4a; --gold: #b8901c;
-  --paper: #fbf8f1; --paper2: #f3eee2; --rule: #d9cfb8; --muted: #5f7468;
+  --ink: #161c19; --green: #0e2418; --leaf: #17663e; --gold: #a8820f;
+  --paper: #fffefb; --paper2: #fcfaf4; --rule: #ddd4c0; --muted: #45564d;
   padding: 62px 64px 50px;
   color: var(--ink);
   background:
-    linear-gradient(90deg, rgba(60, 40, 10, 0.10), rgba(60, 40, 10, 0) 36px),
+    linear-gradient(90deg, rgba(60, 40, 10, 0.06), rgba(60, 40, 10, 0) 28px),
     linear-gradient(180deg, var(--paper), var(--paper2));
 }
 /* Running head (hashira): the footer text, moved to the top with a gold rule. */
@@ -165,17 +165,17 @@ section.book h3 {
 }
 section.book strong { color: var(--green); }
 section.book a { color: var(--leaf); }
-section.book code { background: #ece5d3; color: #3b2f12; border-radius: 3px; }
+section.book code { background: #f2ede1; color: #2b2410; border-radius: 3px; }
 section.book pre {
-  background: #f1ebdd; border-left: 4px solid var(--gold); border-radius: 2px;
+  background: #f7f3ea; border-left: 4px solid var(--gold); border-radius: 2px;
 }
 section.book pre code { background: none; color: var(--ink); }
 section.book table { border-collapse: collapse; }
 section.book th {
   background: var(--green); color: #f2f5f3; font-weight: 600; border-color: var(--green);
 }
-section.book td { background: #fffdf8; border-color: var(--rule); }
-section.book tr:nth-child(2n) td { background: #f6f1e5; }
+section.book td { background: #fffefb; border-color: var(--rule); }
+section.book tr:nth-child(2n) td { background: #faf7ef; }
 section.book th code { background: rgba(255, 255, 255, 0.15); color: #f2f5f3; }
 section.book .note { color: var(--muted); }
 section.book li::marker { color: var(--gold); }
@@ -186,5 +186,7 @@ section.book table.board td { background: #c6f6d5; border-color: #2d3748; }
 section.book table.board td.b { background: #1a202c; }
 section.book table.board td.w { background: #fff; }
 section.book table.board td.m { background: #fefcbf; }
-section.book .flow-box { background: #f1ebdd; border-color: var(--rule); border-left: 4px solid var(--gold); }
-section.book .flow-box .legend { background: #fffaf0; border-color: var(--gold); }
+section.book .flow-box { background: #f7f3ea; border-color: var(--rule); border-left: 4px solid var(--gold); }
+/* The code inside the flow box shares the box; no second bar or background. */
+section.book .flow-box pre { border-left: none; background: none; }
+section.book .flow-box .legend { background: #fffdf5; border-color: var(--gold); }
