@@ -26,6 +26,7 @@ style: |
   section.title { justify-content: center; }
   .title-qr { position: absolute; right: 64px; bottom: 48px; text-align: center; font-size: 18px; color: #4a5568; }
   .title-qr p { margin: 0; }
+  .avatar { height: 56px; border-radius: 50%; vertical-align: middle; margin-right: 12px; }
   section.title h1 { font-size: 52px; }
   section.chapter { justify-content: center; background: #2b6cb0; color: #fff; }
   section.chapter h1 { color: #fff; font-size: 48px; }
@@ -41,7 +42,7 @@ style: |
 
 ドラフト v0.2 ／ 2026-12-01
 
-tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
+<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
 
 <p class="note"><strong>新しい版があります。</strong>初めて実装する方は
 <a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf"><code>rup-v0.2-min.pdf</code></a>

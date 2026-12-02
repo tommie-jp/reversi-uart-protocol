@@ -21,7 +21,7 @@ footer: RUP ドラフト v0.2 解説編 ／ 正式な仕様書ではありませ
 
 ドラフト v0.2 ／ 2026-12-02
 
-tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
+<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
 
 <p class="note"><strong>この資料は正式な仕様書ではありません。</strong>概要を説明するためのものです。
 正式な仕様は GitHub の
