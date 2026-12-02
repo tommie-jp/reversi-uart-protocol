@@ -330,12 +330,6 @@ th:first-child { width: 210px; }
 
 ## UART なら、どんな自作 CPU にも付けられる
 
-<style scoped>
-table { font-size: 17px; }
-th, td { padding: 4px 10px; }
-td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
-</style>
-
 - **回路が小さい**: 送受信とも数十 FF とボーレートカウンタで済む。ディスクリートでも組める
 - **PC 側は市販品で足りる**: USB-UART 変換器を挿せば COM ポートとして見える
 - **人間がそのまま読める**: 端末ソフトで `PI` と打てば `+PI` が返る。ロジアナなしで最初のデバッグができる
@@ -343,12 +337,63 @@ td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
 
 目標は、CPU 製作者が **仕様書 1 本で実装できる** ことです。
 
-USB-UART 変換器の例（秋月電子通商。価格は 2026-12-02 時点の税込）
+---
 
-| 商品 | 価格 | I/O 電圧 | 商品ページ |
-| --- | --- | --- | --- |
-| FT234X 超小型 USB シリアル変換モジュール（AE-FT234X） | 780 円 | 3.3V（入力は 5V トレラント） | [akizukidenshi.com/catalog/g/g108461/][akizuki-ft234x] |
-| FT234X+ADuM121N 使用 絶縁 USB シリアル変換モジュール（AE-FT234X-ISO） | 1,100 円 | 1.8〜5V | [akizukidenshi.com/catalog/g/g114652/][akizuki-ft234x-iso] |
+<a name="tang-nano-9k"></a>
+
+## Tang Nano 9K の I/O は 3.3V。基板の USB でも UART が使える
+
+<div class="cols-wide">
+<div>
+
+<!-- markdownlint-disable MD013 -->
+- **UART には 3.3V のピンを使う**: バンク 0〜2 は 3.3V、バンク 3（3・4・79〜88 番ピン）は 1.8V
+- **5V の信号は直接つながない**: 資料に 5V トレラントの記載はない。5V の変換器やマイコンには、レベル変換を入れる
+- **基板の USB で UART が使える**: 基板上の BL702 が USB-JTAG と USB-UART を兼ねる。FPGA の 17 番が TX、18 番が RX
+- **UART を使う間は JTAG が止まる**: 書き込むときは USB を挿し直す
+<!-- markdownlint-enable MD013 -->
+
+</div>
+<div>
+
+制約ファイル（`.cst`）の例
+
+```text
+IO_LOC  "uart_tx" 17;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33;
+IO_LOC  "uart_rx" 18;
+IO_PORT "uart_rx" IO_TYPE=LVCMOS33;
+```
+
+<p class="note">出典: Sipeed の <a href="https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_Nano_9k_3672_Schematic.pdf">回路図</a>
+（VCCO0_1_2_3V3、VCCO3_1V8、FPGA_TX／FPGA_RX）と
+<a href="https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-Doc/questions.html">FAQ</a></p>
+
+</div>
+</div>
+
+---
+
+## 外付けの変換器は、3.3V の信号のものを選ぶ
+
+<style scoped>
+table { font-size: 17px; }
+th, td { padding: 4px 10px; }
+td:nth-child(1), td:nth-child(3), td:nth-child(4) { white-space: nowrap; }
+</style>
+
+基板の USB を使わないときや、Tang Nano 9K 以外の FPGA では、USB-UART 変換器をつなぐ。
+例（価格は 2026-12-02 時点）
+
+| 店 | 商品 | 価格 | I/O 電圧 | 商品ページ |
+| --- | --- | --- | --- | --- |
+| 秋月電子 | FT234X 超小型 USB シリアル変換モジュール（AE-FT234X） | 780 円 | 3.3V（入力は 5V トレラント） | [akizukidenshi.com/catalog/g/g108461/][akizuki-ft234x] |
+| 秋月電子 | FT234X+ADuM121N 使用 絶縁 USB シリアル変換モジュール（AE-FT234X-ISO） | 1,100 円 | 1.8〜5V | [akizukidenshi.com/catalog/g/g114652/][akizuki-ft234x-iso] |
+| AliExpress | CP2102 USB-UART 変換モジュール（micro USB、5 ピン） | 151 円 | 3.3V | [ja.aliexpress.com/item/32796844759.html][ali-cp2102] |
+| AliExpress | FT232RL USB-TTL シリアルアダプタ（Mini USB） | 433 円 | 3.3V／5V（ジャンパで 3.3V にする） | [ja.aliexpress.com/item/1005002911529079.html][ali-ft232rl] |
+
+<p class="note">秋月電子は税込。AliExpress はセール価格で、送料・通常価格（151 円は 167 円、433 円は 462 円）・在庫は出品で変わる。
+AliExpress の電圧は出品の説明による。</p>
 
 ---
 
@@ -916,3 +961,5 @@ GUI → エンジン
 [nboard-site]: https://www.orbanova.com/nboard/
 [akizuki-ft234x]: https://akizukidenshi.com/catalog/g/g108461/
 [akizuki-ft234x-iso]: https://akizukidenshi.com/catalog/g/g114652/
+[ali-cp2102]: https://ja.aliexpress.com/item/32796844759.html
+[ali-ft232rl]: https://ja.aliexpress.com/item/1005002911529079.html
