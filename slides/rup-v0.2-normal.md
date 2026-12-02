@@ -381,6 +381,81 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
+## 先行事例: NBoard Protocol
+
+<div class="cols">
+<div>
+
+- **NBoard** は、リバーシの GUI「NBoard」とエンジン（Edax など）をつなぐテキストのプロトコル。主なエンジンはほぼ対応している
+- 1 行 1 コマンド、改行は LF。エンジンを子プロセスで起動し、標準入出力でやり取りする
+- 物理的なシリアル（UART）や自作 CPU は想定していない
+- RUP は書式の考え方を手本にしつつ、UART と自作 CPU 向けに作り直した
+
+</div>
+<div>
+
+| 項目 | RUP | NBoard |
+| --- | --- | --- |
+| つなぎ方 | UART | 標準入出力（パイプ） |
+| 相手 | 自作 CPU | ソフトのエンジン |
+| 改行 | CR+LF | LF |
+| 局面 | `BO` + 64 文字 | GGF 形式 |
+| 着手 | `MOf5` | `move f5` ／ `=== f5` |
+| 生存確認 | `PI` ／ `+PI` | `ping n` ／ `pong n` |
+| 終局 | `EB` `EW` `ED` | GGF の中に書く |
+
+</div>
+</div>
+
+---
+
+## NBoard の主なコマンドと、RUP で対応するもの
+
+<style scoped>
+table { font-size: 17px; }
+td:first-child { white-space: nowrap; }
+section > div p { margin: 0 0 6px; }
+</style>
+
+<div class="cols">
+<div>
+
+GUI → エンジン
+
+| NBoard | RUP |
+| --- | --- |
+| `nboard 1` | `VE`（向きが逆。RUP は PC が問い合わせる） |
+| `set depth <n>` | `XS<n>`（推奨スロット） |
+| `set game <ggf>` | `SB` ／ `SW`、`BO` |
+| `move f5` | `MOf5` |
+| `hint <n>` | `XH<n>`（評価値は返さない） |
+| `go` | なし（`SB` と相手の `MO` が合図） |
+| `ping <n>` | `PI` |
+| `learn` ／ `quit` | なし |
+
+</div>
+<div>
+
+エンジン → GUI
+
+| NBoard | RUP |
+| --- | --- |
+| `=== f5 <評価値> <秒>` | `MOf5`（評価値と時間は送らない） |
+| `pong <n>` | `+PI` |
+| `status <文>` | `ST<文>` |
+| `nodestats <ノード数> <秒>` | `NC<ノード数>,<ミリ秒>` |
+| `set myname <名前>` | `+VE02<名前>` |
+
+<a name="src-nboard"></a>
+
+書式と意味の一覧は[付録 C](#fig-nboard)。
+コマンドは Edax 4.7 の実装で確かめた（[src/nboard.c][edax-nboard]）
+
+</div>
+</div>
+
+---
+
 <!-- _class: book chapter -->
 
 # 2. 任意の機能
@@ -660,9 +735,64 @@ Issue・PR・実装報告をお待ちしています
 
 <!-- _class: book appendix -->
 
+<a name="fig-nboard"></a>
+
+## 付録 C　NBoard のコマンド一覧
+
+<style scoped>
+table { font-size: 17px; }
+section > div li, section > div p { font-size: 20px; }
+td:first-child { white-space: nowrap; }
+section > div p { margin: 0 0 6px; }
+</style>
+
+<div class="cols">
+<div>
+
+GUI → エンジン
+
+| 書式 | 意味 |
+| --- | --- |
+| `nboard 1` | プロトコルの版（1）を告げる |
+| `set depth <n>` | 探索の深さ。エンジンは `set myname` を返す |
+| `set game <ggf>` | 対局を GGF 形式で渡す |
+| `move <手>` | 着手を知らせる |
+| `hint <n>` | 候補手を n 個まで求める |
+| `go` | 次の手を考えて返すよう求める |
+| `ping <n>` | 生存確認。`pong <n>` が返る |
+| `learn` | 直前の対局を学習させる |
+| `quit` | 終了させる |
+
+</div>
+<div>
+
+エンジン → GUI
+
+| 書式 | 意味 |
+| --- | --- |
+| `=== <手> <評価値> <秒>` | `go` への着手 |
+| `pong <n>` | `ping` への応答 |
+| `status <文>` | 思考中などの状態 |
+| `nodestats <ノード数> <秒>` | 探索の統計 |
+| `set myname <名前>` | エンジンの名前 |
+
+- `set` の付くコマンドは、`set` の次の語で種類が決まる
+- 改行は LF。標準入出力でやり取りする
+- 出典: Edax 4.7 の実装（[src/nboard.c][edax-nboard]）。
+  公式サイトは [orbanova.com/nboard][nboard-site]
+
+[← 本文に戻る](#src-nboard)
+
+</div>
+</div>
+
+---
+
+<!-- _class: book appendix -->
+
 <a name="fig-qr"></a>
 
-## 付録 C　GitHub リポジトリの QR コード
+## 付録 D　GitHub リポジトリの QR コード
 
 <div class="appendix-fig appendix-qr">
 
@@ -683,3 +813,5 @@ Issue・PR・実装報告をお待ちしています
 [gh-scope]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/scope-wide.ja.png
 [gh-state]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/state-external-cpu.ja.png
 [gh-qr]: https://github.com/tommie-jp/reversi-uart-protocol
+[edax-nboard]: https://github.com/abulmo/edax-reversi/blob/master/src/nboard.c
+[nboard-site]: https://www.orbanova.com/nboard/
