@@ -352,7 +352,7 @@ Required for queries from the PC; optional for notifications.
 
 | # | Format | Required | Meaning |
 | - | ------ | -------- | ------- |
-| 14 | `-<NN>[ <reason>]\r\n` | | Response to a spec violation. `<NN>` is **fixed 2-digit ASCII code** (`00`-`99`, see §7.3). `<reason>` is an optional ASCII printable string (max 64 chars, leading-space delimited, for debugging). Minimum FPGA implementation: just `-00\r\n` (5 bytes). The receiver only logs per §5.1; no auto-retry. |
+| 14 | `-<NN>[ <reason>]\r\n` | ✔ | Response to a spec violation. **Must be sent once** on receiving a violation of §5.1 / §5.2 (a message that is merely invalid in the current state is excluded: per the `—` cells of §12 it may be silently discarded, and `-06` stays optional). `<NN>` is **fixed 2-digit ASCII code** (`00`-`99`, see §7.3). `<reason>` is an optional ASCII printable string (max 64 chars, leading-space delimited, for debugging). Minimum FPGA implementation: just `-00\r\n` (5 bytes). The receiver only logs per §5.1; no auto-retry. |
 
 Examples:
 

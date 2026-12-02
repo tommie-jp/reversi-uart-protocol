@@ -43,7 +43,9 @@ style: |
 
 tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
 
-<p class="note">「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
+<p class="note"><strong>新しい版があります。</strong>初めて実装する方は <code>rup-v0.2-min.pdf</code>（最小実装ガイド）、
+続きは <code>rup-v0.2-normal.pdf</code>（解説編）をご覧ください。同じ <code>slides/</code> フォルダにあります。<br>
+「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
 
 <div class="title-qr">
 
