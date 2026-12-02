@@ -43,7 +43,7 @@ section {
 }
 </style>
 
-![bg contain](../doc/images/social-preview.png)
+![bg contain](../doc/images/social-preview.ja.png)
 
 ---
 
