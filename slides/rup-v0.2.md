@@ -266,12 +266,12 @@ style: |
 <div class="cover-text">
 <p class="cover-label">REVERSI UART PROTOCOL</p>
 <h1 class="cover-title">RUP<span>リバーシ UART プロトコル</span></h1>
-<p class="cover-sub">自作 CPU を PC に UART でつないで<br>対局させるための通信仕様</p>
+<p class="cover-sub">自作 CPU を PC に UART でつないで<br>リバーシ（オセロ）を対局させるための通信仕様</p>
 <p class="cover-author">
 <img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
 tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </p>
-<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.1 ／ 2026-12-01</p>
+<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.2 ／ 2026-12-01</p>
 <!-- markdownlint-disable MD013 -->
 <p class="cover-note"><strong>新しい版があります。</strong>初めて実装する方は
 <a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf">rup-v0.2-min.pdf</a>
