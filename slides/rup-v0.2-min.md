@@ -294,7 +294,7 @@ M    O    d    3    \r   \n
 
 ## 端末ソフトから手で試す
 
-<div class="cols">
+<div class="cols-wide">
 <div>
 
 端末ソフトの送信改行を **CR+LF** にしてから、順に打ちます。
@@ -312,16 +312,45 @@ M    O    d    3    \r   \n
 </div>
 <div>
 
-**ここまでで RUP v0.2 に適合します。**
+つなぎ方:
+
+<div class="conn">
+<div class="box cpu">自作 CPU<span class="port">UART</span></div>
+<div class="link">↔</div>
+<div class="box bridge">USB-UART<br>変換器</div>
+<div class="link">↔</div>
+<div class="box pc"><span class="port">USB</span>PC<span class="sub">端末ソフト</span></div>
+</div>
+
+- CPU の TX を変換器の RX へ、CPU の RX を変換器の TX へつなぐ。GND も共通にする
+- 変換器の電圧（3.3 V か 5 V）を CPU の I/O に合わせる
+- PC では変換器が COM ポート（Linux は `/dev/ttyUSB0` など）として見える
+
+</div>
+</div>
+
+---
+
+## ここまでで RUP v0.2 に適合します
+
+<div class="cols-wide">
+<div>
 
 次に読むもの
 
-- **解説編** `rup-v0.2-normal.pdf`: エラーコード、復帰、拡張、ネットワーク対戦
-- **仕様書** `README.ja.md`: 正式な規定。食い違うときは仕様書が正しい
+- **解説編** `rup-v0.2-normal.pdf`: エラーコード、リセットからの復帰、拡張コマンド、ネットワーク対戦、設計の理由
+- **仕様書** `README.ja.md`: 正式な規定。この資料と食い違うときは仕様書が正しい
+
+どちらも GitHub にあります。
 
 **[github.com/tommie-jp/reversi-uart-protocol](https://github.com/tommie-jp/reversi-uart-protocol)**
 
-![w:150](qr-github.png)
+</div>
+<div style="text-align: center;">
+
+![w:260](qr-github.png)
+
+<p class="note">GitHub リポジトリ</p>
 
 </div>
 </div>

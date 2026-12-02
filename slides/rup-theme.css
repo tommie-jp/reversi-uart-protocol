@@ -45,6 +45,24 @@ section.chapter h1 { color: #fff; font-size: 48px; }
 }
 .flow-box .legend p { margin: 0; }
 
+/* Connection diagram: CPU <-> USB-UART bridge <-> PC, drawn as boxes. */
+.conn { display: flex; align-items: stretch; justify-content: center; gap: 6px; margin: 8px 0 16px; }
+.conn .box {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  text-align: center; font-size: 20px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+  padding: 10px 6px; border: 2px solid; border-radius: 6px;
+}
+.conn .cpu { background: #fff4e5; border-color: #dd6b20; }
+.conn .bridge { background: #ffe8ec; border-color: #c53030; }
+.conn .pc { background: #e3f2fd; border-color: #2b6cb0; }
+.conn .port {
+  font-family: monospace; font-size: 17px; font-weight: 400;
+  margin: 4px auto 0; padding: 0 6px; background: #fff; border-radius: 3px;
+}
+.conn .pc .port { margin: 0 auto 4px; }
+.conn .sub { font-size: 16px; font-weight: 400; color: #4a5568; }
+.conn .link { align-self: center; font-size: 30px; color: #4a5568; }
+
 /* Board diagram: 8x8 grid with column / row labels. */
 table.board { border-collapse: collapse; font-size: 22px; margin: 0 auto; }
 table.board td, table.board th {
