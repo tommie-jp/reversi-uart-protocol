@@ -228,6 +228,9 @@ and verify that exactly one line starting with `-` comes back. Then send
 bytes of each example without gaps: on a CPU that implements the
 inter-character timeout (§6), a 100 ms pause resets the parser and no
 violation is raised.
+Conformance test data that includes this check (JSON pairing bytes to send with
+expected responses) is in [conformance/](conformance/README.md) (draft,
+informative).
 
 ## 6. Buffers and Timeouts
 
