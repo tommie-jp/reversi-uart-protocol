@@ -20,6 +20,14 @@ Reversi UART Protocol (RUP) — UART 上のリバーシ通信プロトコル仕�
 - 状態遷移表 (§12) と状態遷移図 (§11 PlantUML) は意味が一致するように両方更新
 - PlantUML 編集後は `cd diagrams && plantuml *.puml` で PNG 再生成
 
+## スライド (`slides/`)
+
+- デザインの CSS は `slides/rup-theme.css` で編集する。`slides/build.sh` が
+  `sync-style.py` で各 `.md` の front-matter に写してから PDF を作る
+- **資料の版**（表紙の「この資料: vx.y.z」）: x.y は RUP の版に揃える。
+  資料を直したら **z を +1** する（例: v0.2.1 → v0.2.2）。
+  RUP の版が上がったら x.y を合わせ、z は 1 から数え直す
+
 ## やってはいけないこと
 
 - `git push` を勝手に実行しない（ユーザが明示的に指示したときのみ）
