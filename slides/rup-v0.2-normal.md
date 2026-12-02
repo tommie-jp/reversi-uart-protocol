@@ -24,7 +24,10 @@ footer: RUP ドラフト v0.2 解説編 ／ 正式な仕様書ではありませ
 tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
 
 <p class="note"><strong>この資料は正式な仕様書ではありません。</strong>概要を説明するためのものです。
-正式な仕様は GitHub の <code>README.ja.md</code> です。<br>
+正式な仕様は GitHub の
+<!-- markdownlint-disable-next-line MD013 -->
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md"><code>README.ja.md</code></a>
+です。<br>
 「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
 
 <div class="title-qr">
@@ -41,9 +44,9 @@ GitHub
 
 | 資料 | 読む人 | 内容 |
 | --- | --- | --- |
-| 最小実装ガイド `rup-v0.2-min.pdf` | 初めて実装する人 | 必須コマンドだけ |
+| 最小実装ガイド [`rup-v0.2-min.pdf`][min] | 初めて実装する人 | 必須コマンドだけ |
 | **解説編**（この資料） | 最小実装ガイドを読んだ人 | 任意の機能、異常系、ネットワーク対戦、設計の理由 |
-| 仕様書 `README.ja.md` | 実装を仕上げる人 | 正式な規定のすべて |
+| 仕様書 [`README.ja.md`][readme-ja] | 実装を仕上げる人 | 正式な規定のすべて |
 
 - **この資料は正式な仕様書ではありません**。細部は省いて概要だけを書いています
 - 仕様書と食い違うときは、仕様書が正しい
@@ -335,7 +338,7 @@ GitHub
 
 - FPGA 実装者のための明文化（`NC` の省略推奨、`ST` の長さ制限、LSB first など）も検討中
 - 変えないと決めたもの: `BO` の短縮形、座標のバイナリ化、ボーレートの固定
-- 詳しくは `doc/検討事項.md`
+- 詳しくは [`doc/検討事項.md`][kentou]
 
 ---
 
@@ -350,9 +353,9 @@ GitHub
 
 **[github.com/tommie-jp/reversi-uart-protocol](https://github.com/tommie-jp/reversi-uart-protocol)**
 
-- `README.ja.md` ／ `README.md`: **正式な仕様**（日本語 ／ 英語）
-- `doc/検討事項.md`: 未確定の項目
-- `doc/設計レビュー.md`: 4 つの立場からのレビュー
+- [`README.ja.md`][readme-ja] ／ [`README.md`][readme-en]: **正式な仕様**（日本語 ／ 英語）
+- [`doc/検討事項.md`][kentou]: 未確定の項目
+- [`doc/設計レビュー.md`][review]: 4 つの立場からのレビュー
 
 Issue・PR・実装報告をお待ちしています
 
@@ -365,3 +368,9 @@ Issue・PR・実装報告をお待ちしています
 
 </div>
 </div>
+
+[min]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf
+[readme-ja]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md
+[readme-en]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.md
+[kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
+[review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md

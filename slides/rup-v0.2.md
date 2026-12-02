@@ -43,8 +43,11 @@ style: |
 
 tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
 
-<p class="note"><strong>新しい版があります。</strong>初めて実装する方は <code>rup-v0.2-min.pdf</code>（最小実装ガイド）、
-続きは <code>rup-v0.2-normal.pdf</code>（解説編）をご覧ください。同じ <code>slides/</code> フォルダにあります。<br>
+<p class="note"><strong>新しい版があります。</strong>初めて実装する方は
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf"><code>rup-v0.2-min.pdf</code></a>
+（最小実装ガイド）、続きは
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-normal.pdf"><code>rup-v0.2-normal.pdf</code></a>
+（解説編）をご覧ください。<br>
 「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
 
 <div class="title-qr">
@@ -452,9 +455,9 @@ GitHub
 
 **[github.com/tommie-jp/reversi-uart-protocol](https://github.com/tommie-jp/reversi-uart-protocol)**
 
-- `README.ja.md` ／ `README.md`: 仕様本文（日本語 ／ 英語）
-- `doc/検討事項.md`: 未確定の項目
-- `doc/設計レビュー.md`: 4 つの立場からのレビュー
+- [`README.ja.md`][readme-ja] ／ [`README.md`][readme-en]: 仕様本文（日本語 ／ 英語）
+- [`doc/検討事項.md`][kentou]: 未確定の項目
+- [`doc/設計レビュー.md`][review]: 4 つの立場からのレビュー
 
 Issue・PR・実装報告をお待ちしています
 
@@ -467,3 +470,8 @@ Issue・PR・実装報告をお待ちしています
 
 </div>
 </div>
+
+[readme-ja]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md
+[readme-en]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.md
+[kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
+[review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md

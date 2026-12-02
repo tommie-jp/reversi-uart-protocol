@@ -23,7 +23,11 @@ footer: RUP ドラフト v0.2 最小実装ガイド ／ 正式な仕様は READM
 
 tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
 
-<p class="note">この資料は必須コマンドだけを説明します。正式な仕様は GitHub の <code>README.ja.md</code> です。<br>「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
+<!-- markdownlint-disable MD013 -->
+<p class="note">この資料は必須コマンドだけを説明します。正式な仕様は GitHub の
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md"><code>README.ja.md</code></a>
+です。<br>「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
+<!-- markdownlint-enable MD013 -->
 
 <div class="title-qr">
 
@@ -283,7 +287,7 @@ M    O    d    3    \r   \n
 | --- | --- |
 | 知らないコマンド、小文字のコマンド、`\r\n` でない行末、a〜h・1〜8 でない座標、ASCII の印字可能文字でないバイト | `-00\r\n` を **1 回** 返す |
 | 空行（`\r\n` だけ） | 何も返さず捨てる |
-| `X` で始まる行、`BO` で始まる行 | 何も返さず捨てる（任意の機能。解説編で説明） |
+| `X` で始まる行、`BO` で始まる行 | 何も返さず捨てる（任意の機能。[解説編][normal]で説明） |
 | 今の状態に合わない行（待機中の `MO` など） | 何も返さず捨てる |
 
 - どの場合も **次の `\n` まで読み飛ばし**、その次の行から普通に受ける
@@ -342,8 +346,8 @@ M    O    d    3    \r   \n
 
 次に読むもの
 
-- **解説編** `rup-v0.2-normal.pdf`: エラーコード、リセットからの復帰、拡張コマンド、ネットワーク対戦、設計の理由
-- **仕様書** `README.ja.md`: 正式な規定。この資料と食い違うときは仕様書が正しい
+- **解説編** [`rup-v0.2-normal.pdf`][normal]: エラーコード、リセットからの復帰、拡張コマンド、ネットワーク対戦、設計の理由
+- **仕様書** [`README.ja.md`][readme-ja]: 正式な規定。この資料と食い違うときは仕様書が正しい
 
 どちらも GitHub にあります。
 
@@ -358,3 +362,6 @@ M    O    d    3    \r   \n
 
 </div>
 </div>
+
+[normal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-normal.pdf
+[readme-ja]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md
