@@ -31,6 +31,18 @@ section.title h1 { font-size: 52px; }
 section.chapter { justify-content: center; background: #2b6cb0; color: #fff; }
 section.chapter h1 { color: #fff; font-size: 48px; }
 
+/* Message-flow example: an outer box holding a legend box and a code block. */
+.flow-box {
+  background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px;
+  padding: 12px 16px;
+}
+.flow-box pre { margin: 0; padding: 0; background: none; border: none; }
+.flow-box .legend {
+  background: #fefcbf; border: 1px solid #d69e2e; border-radius: 4px;
+  padding: 6px 12px; margin-bottom: 10px; font-size: 18px; line-height: 1.5;
+}
+.flow-box .legend p { margin: 0; }
+
 /* Board diagram: 8x8 grid with column / row labels. */
 table.board { border-collapse: collapse; font-size: 22px; margin: 0 auto; }
 table.board td, table.board th {

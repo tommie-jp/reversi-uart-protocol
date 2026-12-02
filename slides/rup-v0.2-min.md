@@ -197,11 +197,16 @@ M    O    d    3    \r   \n
 <div class="cols">
 <div>
 
-```text
-凡例:
-< は PC → CPU を意味する
-> は CPU → PC を意味する（\r\n は省略）
+<div class="flow-box">
+<div class="legend">
 
+凡例:
+`<` は PC → CPU を意味する
+`>` は CPU → PC を意味する（`\r\n` は省略）
+
+</div>
+
+```text
 < PI        動いているか
 > +PI
 < VE        バージョンは何か
@@ -218,6 +223,8 @@ M    O    d    3    \r   \n
   ...
 < EB        終局。黒の勝ち
 ```
+
+</div>
 
 </div>
 <div>
