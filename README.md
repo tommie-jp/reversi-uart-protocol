@@ -172,8 +172,9 @@ PlantUML source: [diagrams/test-setup.en.puml](diagrams/test-setup.en.puml)
 On receiving a violation (lowercase command, wrong line ending, unknown
 command, etc.), both host and CPU **respond with `-<NN>\r\n` or
 `-<NN> <reason>\r\n`**. `<NN>` is a 2-digit code (see §7.3; use `00` Generic
-when the cause cannot be identified). The sender just logs the failure per
-§7.2 #14 and does **not** auto-retry (to avoid infinite loops).
+when the cause cannot be identified). The side that receives `-<NN>` does
+**not** auto-retry (to avoid infinite loops). Only the host is expected to log
+it (the CPU need not log).
 
 Minimum FPGA implementation: returning `-00\r\n` for every violation is
 spec-compliant.
@@ -306,7 +307,7 @@ response from the CPU; notifications make a response optional.
 | 8 | `ED\r\n` | ✔ | END DRAW | notify | Game over, draw |
 | 9 | `VE\r\n` | ✔ | VERSION | query | Version query. The CPU responds with `+VE<NN>[<name>]\r\n` (see §7.2 #10). |
 | 10 | `PI\r\n` | ✔ | PING | query | Ping. The CPU responds with `+PI\r\n` (see §7.2 #9). |
-| 11 | `CA\r\n` | | CAPABILITY | query | Capability query. The CPU responds with `+CA <space-separated mnemonics>\r\n` listing every supported receivable command (required, optional, and `X*` extensions; see §7.2 #11). **Machine-readable capability list, not human-readable help text**. Equivalent to POP3 (RFC 1939) `CAPA` / IMAP `CAPABILITY`. Optional implementation. |
+| 11 | `CA\r\n` | ✔ | CAPABILITY | query | Capability query. The CPU responds with `+CA <space-separated mnemonics>\r\n` listing every supported receivable command (required, optional, and `X*` extensions; see §7.2 #11). **Machine-readable capability list, not human-readable help text**. Equivalent to POP3 (RFC 1939) `CAPA` / IMAP `CAPABILITY`. |
 | 12 | `X*[<args>]\r\n` | | EXTENSION | query | A CPU-implementer-defined extension query. A CPU with a handler for it responds with `+X*[<data>]\r\n` or `-<NN>[ <reason>]\r\n`; a CPU without one discards it without responding (§11). Example: `XB\r\n` (extension benchmark request). |
 
 **Response policy for notifications**: responses to notifications
@@ -336,7 +337,7 @@ No response from the host (the host receives and updates its state).
 | 5 | `RS\r\n` | | REQUEST SYNC | Request board resync. The CPU sends this when it detects divergence between its own board and the host's. The host then sends the current board as `BO<64-char>\r\n` and re-sends **the most recent instruction** (typically `MO?\r\n`). See §13. |
 | 6 | `BS<64char>\r\n` | | BOARD STATUS | The CPU notifies its current board snapshot at any time. Format identical to `BO` (§8 row-major 64 chars, 0=empty / 1=black / 2=white). **Report-only, no side effects** (the PC uses it for cross-check, diagnostics, spectator view). Recommended to omit in minimum FPGA implementations. |
 | 7 | `ST<text>\r\n` | | STATUS | Send a thinking-status update at any time. Example: `ST d=12 n=45000\r\n`. The PC uses this for display or logging; equivalent to NBoard Protocol's `status`. `<text>` is free-form ASCII printable text. |
-| 8 | `NC<nodes>,<ms>\r\n` | | NODESTATS | Optional response sent right after a move with search statistics. Example: `NC125000,450\r\n` (search nodes and elapsed milliseconds). Equivalent to NBoard Protocol's `nodestats`. |
+| 8 | `NC<nodes>,<ms>\r\n` | | NODESTATS | Notification with search statistics, sent right after a move. **Optional** (may be omitted). Example: `NC125000,450\r\n` (search nodes and elapsed milliseconds). Equivalent to NBoard Protocol's `nodestats`. |
 
 #### 7.2.B Success responses (`+` prefix; reply to host's most recent send)
 
@@ -354,7 +355,7 @@ Required for queries from the PC; optional for notifications.
 
 | # | Format | Required | Meaning |
 | - | ------ | -------- | ------- |
-| 14 | `-<NN>[ <reason>]\r\n` | ✔ | Response to a spec violation. **Must be sent once** on receiving a violation of §5.1 / §5.2 (a message that is merely invalid in the current state is excluded: per the `—` cells of §12 it may be silently discarded, and `-06` stays optional). `<NN>` is **fixed 2-digit ASCII code** (`00`-`99`, see §7.3). `<reason>` is an optional ASCII printable string (max 64 chars, leading-space delimited, for debugging). Minimum FPGA implementation: just `-00\r\n` (5 bytes). The receiver only logs per §5.1; no auto-retry. |
+| 14 | `-<NN>[ <reason>]\r\n` | ✔ | Response to a spec violation. **Must be sent once** on receiving a violation of §5.1 / §5.2 (a message that is merely invalid in the current state is excluded: per the `—` cells of §12 it may be silently discarded, and `-06` stays optional). `<NN>` is **fixed 2-digit ASCII code** (`00`-`99`, see §7.3). `<reason>` is an optional ASCII printable string (max 64 chars, leading-space delimited, for debugging). Minimum FPGA implementation: just `-00\r\n` (5 bytes). The receiver does not auto-retry; only the host is expected to log it (§5.1). |
 
 Examples:
 
@@ -416,7 +417,7 @@ PlantUML source: [diagrams/board-coord.en.puml](diagrams/board-coord.en.puml)
 
 ## 9. Protocol Design Guidelines
 
-- **One message per line**. Stateless, so the CPU-side parser stays simple.
+- **One message per line**. Few states, so the CPU-side parser stays simple.
 - **`+`/`-` response prefix carries semantics**: the first character of a line
   distinguishes "self-initiated notification vs response" and "success vs
   error" (see §5). Inspired by POP3's `+OK`/`-ERR`.
@@ -513,8 +514,7 @@ and `NC` may also be sent optionally.
 - On receiving `PI` → send `+PI` (**valid in all states except BOOT**)
 - On receiving `VE` → send `+VE<NN><name>` (**valid from C1 (IDLE) onward**;
   ignored during BOOT. `<NN>` is the 2-digit protocol version)
-- On receiving `CA` → send `+CA <list>` (**valid from C1 (IDLE) onward**;
-  optional. A CPU that does not implement it may reply `-01`)
+- On receiving `CA` → send `+CA <list>` (**valid from C1 (IDLE) onward**)
 - On receiving `X*` (extension query) → if the CPU implementer has a handler,
   reply with `+X*[<data>]`; otherwise drop silently.
 
@@ -541,12 +541,12 @@ messages received from the PC, and each cell is "action / next state".
 Implementers can read off "given event X in state Y, do Z and go to state W"
 at a glance.
 
-| state＼event | `PI` | `VE` | `CA` | `X*`⁴ | `SB` | `SW` | `MOd?` | `PA` | `BO...` | `EB`/`EW`/`ED` |
+| state＼event | `PI` | `VE` | `CA` | `X*`³ | `SB` | `SW` | `MOd?` | `PA` | `BO...` | `EB`/`EW`/`ED` |
 | ------------ | ---- | ---- | ---- | ---- | ---- | ---- | ------ | ---- | ------- | --------------- |
 | C0: BOOT | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ |
-| C1: IDLE | send `+PI` | send `+VE name` | send `+CA list`³ | send `+X*` or `-NN` | →C2 | →C3 | — | — | overwrite board | — |
-| C2: MY_TURN² | send `+PI` | send `+VE name` | send `+CA list`³ | send `+X*` or `-NN` | ※ | ※ | — | ※ | — | →C1 |
-| C3: WAIT_OPP | send `+PI` | send `+VE name` | send `+CA list`³ | send `+X*` or `-NN` | ※ | ※ | update board / →C2 | →C2 | — | →C1 |
+| C1: IDLE | send `+PI` | send `+VE` | send `+CA list` | send `+X*` or `-NN` | →C2 | →C3 | — | — | overwrite board | — |
+| C2: MY_TURN² | send `+PI` | send `+VE` | send `+CA list` | send `+X*` or `-NN` | ※ | ※ | — | ※ | — | →C1 |
+| C3: WAIT_OPP | send `+PI` | send `+VE` | send `+CA list` | send `+X*` or `-NN` | ※ | ※ | update board / →C2 | →C2 | — | →C1 |
 
 **Legend**:
 
@@ -564,9 +564,7 @@ at a glance.
   CPU spontaneously sends `MOd?\r\n` / `PA\r\n` / `EN\r\n` and transitions to
   C3 / C3 / C1 respectively (a self-transition by the CPU, not driven by an
   incoming event).
-- ³ `CA` is optional. CPUs that don't implement it may return `-01` (Unknown
-  command).
-- ⁴ The CPU returns `+X*` / `-NN` only when it has a handler for that `X*`.
+- ³ The CPU returns `+X*` / `-NN` only when it has a handler for that `X*`.
   An `X*` without a handler is discarded without a response (§11; not covered
   by code `01` in §7.3).
 - Side assignment by `SB`/`SW` at game start: receiving `SB` makes the CPU
@@ -670,22 +668,14 @@ sets raw mode itself, so this is not needed there).
 
 #### CR+LF Only (§5)
 
-- **Aligned with serial terminal defaults**: TeraTerm / PuTTY / Arduino IDE
-  Serial Monitor and other major tools default to CR+LF, so manual debugging
-  works out of the box without changing settings.
-- **Matches the raw Enter key**: on most terminals, Enter sends CRLF.
-  Typing `PI`+Enter at a serial monitor produces the spec-compliant byte
-  sequence directly, so first-pass debugging feels natural.
 - **De-facto standard for ASCII text protocols on the internet**: from Telnet
   (RFC 854) onward, line-oriented wire formats (HTTP / SMTP / IRC / FTP
   command channel etc.) historically use CRLF. This document follows that
   tradition.
 - **Affinity with the Windows toolchain**: Notepad, PowerShell, and Command
   Prompt natively handle CR+LF.
-- **Robust line-end detection**: the byte sequence `0x0D 0x0A` does not occur
-  in plain ASCII text, so it is more resilient against false positives than a
-  bare LF (and recovers cleanly after binary-noise corruption). An isolated
-  CR or LF on its own is itself a §5.2 violation signal.
+- **Robust line-end detection**: an isolated CR or LF on its own is itself a
+  §5.2 violation signal.
 - **Line-ending rewrites are detected on every line**: when terminal
   software or the tty layer rewrites line endings, an isolated CR or LF
   always results. The receiver treats it as a violation under the §5.2
@@ -709,9 +699,9 @@ sets raw mode itself, so this is not needed there).
   `text eol=crlf` for those files to prevent line-ending conversion at
   checkout.
 
-Overall, the gains from **toolchain alignment**, **easy hand-typed debugging**,
-and **a line-end sequence that doesn't collide with ASCII text** outweigh the
-modest implementation cost on the FPGA side.
+Overall, the gains from **toolchain alignment** and **detecting line-ending
+rewrites on the first line** outweigh the modest implementation cost on the
+FPGA side.
 
 #### `+` / `-` Response Prefix (§5, §7)
 
