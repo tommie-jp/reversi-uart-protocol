@@ -280,7 +280,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 <div class="cover-obi">
 <div>
 <p class="obi-catch">読み終えたら、RTL を書きはじめられる。</p>
-<p class="obi-sub">受信 9 種・送信 5 種・状態 3 つ。最小実装に要ることだけを集めました。</p>
+<p class="obi-sub">受信 10 種・送信 6 種・状態 3 つ。最小実装に要ることだけを集めました。</p>
 </div>
 <div class="obi-qr">
 <a href="#fig-qr"><img src="qr-github.png" alt="GitHub リポジトリの QR コード"></a>
@@ -339,10 +339,12 @@ M    O    d    3    \r   \n
 
 ## 実装するコマンドは、これで全部
 
+<style scoped>td:first-child { white-space: nowrap; }</style>
+
 <div class="cols">
 <div>
 
-**受け取る行**（PC → CPU、9 種）
+**受け取る行**（PC → CPU、10 種）
 
 | 行 | 意味 |
 | --- | --- |
@@ -353,11 +355,15 @@ M    O    d    3    \r   \n
 | `EB` `EW` `ED` | 終局（黒勝ち・白勝ち・引き分け） |
 | `PI` | 動いているか。`+PI` を返す |
 | `VE` | バージョンは何か。`+VE02` を返す |
+| `CA` | 何を受け取れるか。`+CA` を返す |
+
+<p class="note"><code>+CA</code> の例: <code>+CA SB SW MO PA EB EW ED PI VE CA</code>。
+PC は <code>CA</code> を送らないこともある</p>
 
 </div>
 <div>
 
-**送る行**（CPU → PC、5 種）
+**送る行**（CPU → PC、6 種）
 
 | 行 | いつ送るか |
 | --- | --- |
@@ -365,10 +371,10 @@ M    O    d    3    \r   \n
 | `PA` | 自分の手番に、置ける所がない |
 | `+PI` | `PI` を受けたらすぐ |
 | `+VE02` | `VE` を受けたらすぐ |
+| `+CA <一覧>` | `CA` を受けたらすぐ |
 | `-00` | エラーになる行を受けたとき |
 
-- どの行も末尾に `\r\n` が付く
-- `SB` `MO` などに返事は要らない
+- どの行も末尾に `\r\n`。`SB` `MO` などに返事は要らない
 - 受け取る行は最長 6 バイト（`MOd3\r\n`）
 
 </div>
@@ -437,7 +443,7 @@ M    O    d    3    \r   \n
 | 対局中の 2 つ | `EB` `EW` `ED` を受ける | 待機 |
 
 - 電源を入れたら **待機** から始める
-- `PI` と `VE` には、**どの状態でも** すぐ返す。状態は変えない
+- `PI`・`VE`・`CA` には、**どの状態でも** すぐ返す。状態は変えない
 
 </div>
 <div>

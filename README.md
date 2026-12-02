@@ -288,7 +288,9 @@ between the server and the PC.
 
 ## 7. Message Formats
 
-Legend: required = ✔ / optional = blank
+Legend: required = ✔ / optional = blank. In §7.1 (PC → CPU), "required" means
+**the CPU must be able to receive and handle that line**; whether the PC sends
+it is a separate matter.
 
 ### 7.1 PC → CPU (input to CPU)
 
@@ -307,7 +309,7 @@ response from the CPU; notifications make a response optional.
 | 8 | `ED\r\n` | ✔ | END DRAW | notify | Game over, draw |
 | 9 | `VE\r\n` | ✔ | VERSION | query | Version query. The CPU responds with `+VE<NN>[<name>]\r\n` (see §7.2 #10). |
 | 10 | `PI\r\n` | ✔ | PING | query | Ping. The CPU responds with `+PI\r\n` (see §7.2 #9). |
-| 11 | `CA\r\n` | | CAPABILITY | query | Capability query. The CPU responds with `+CA <space-separated mnemonics>\r\n` listing every supported receivable command (required, optional, and `X*` extensions; see §7.2 #11). **Machine-readable capability list, not human-readable help text**. Equivalent to POP3 (RFC 1939) `CAPA` / IMAP `CAPABILITY`. Optional implementation. |
+| 11 | `CA\r\n` | ✔ | CAPABILITY | query | Capability query. The CPU responds with `+CA <space-separated mnemonics>\r\n` listing every supported receivable command (required, optional, and `X*` extensions; see §7.2 #11). **Machine-readable capability list, not human-readable help text**. Equivalent to POP3 (RFC 1939) `CAPA` / IMAP `CAPABILITY`. **The CPU must implement it and reply `+CA`; whether the PC (host) sends `CA` is optional** (it may never send it). |
 | 12 | `X*[<args>]\r\n` | | EXTENSION | query | A CPU-implementer-defined extension query. A CPU with a handler for it responds with `+X*[<data>]\r\n` or `-<NN>[ <reason>]\r\n`; a CPU without one discards it without responding (§11). Example: `XB\r\n` (extension benchmark request). |
 
 **Response policy for notifications**: responses to notifications
@@ -514,8 +516,8 @@ and `NC` may also be sent optionally.
 - On receiving `PI` → send `+PI` (**valid in all states except BOOT**)
 - On receiving `VE` → send `+VE<NN><name>` (**valid from C1 (IDLE) onward**;
   ignored during BOOT. `<NN>` is the 2-digit protocol version)
-- On receiving `CA` → send `+CA <list>` (**valid from C1 (IDLE) onward**;
-  optional. A CPU that does not implement it may reply `-01`)
+- On receiving `CA` → send `+CA <list>` (**valid from C1 (IDLE) onward**; the
+  CPU must always reply. Sending `CA` is optional for the PC)
 - On receiving `X*` (extension query) → if the CPU implementer has a handler,
   reply with `+X*[<data>]`; otherwise drop silently.
 
@@ -542,12 +544,12 @@ messages received from the PC, and each cell is "action / next state".
 Implementers can read off "given event X in state Y, do Z and go to state W"
 at a glance.
 
-| state＼event | `PI` | `VE` | `CA` | `X*`⁴ | `SB` | `SW` | `MOd?` | `PA` | `BO...` | `EB`/`EW`/`ED` |
+| state＼event | `PI` | `VE` | `CA` | `X*`³ | `SB` | `SW` | `MOd?` | `PA` | `BO...` | `EB`/`EW`/`ED` |
 | ------------ | ---- | ---- | ---- | ---- | ---- | ---- | ------ | ---- | ------- | --------------- |
 | C0: BOOT | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ | —¹ |
-| C1: IDLE | send `+PI` | send `+VE` | send `+CA list`³ | send `+X*` or `-NN` | →C2 | →C3 | — | — | overwrite board | — |
-| C2: MY_TURN² | send `+PI` | send `+VE` | send `+CA list`³ | send `+X*` or `-NN` | ※ | ※ | — | ※ | — | →C1 |
-| C3: WAIT_OPP | send `+PI` | send `+VE` | send `+CA list`³ | send `+X*` or `-NN` | ※ | ※ | update board / →C2 | →C2 | — | →C1 |
+| C1: IDLE | send `+PI` | send `+VE` | send `+CA list` | send `+X*` or `-NN` | →C2 | →C3 | — | — | overwrite board | — |
+| C2: MY_TURN² | send `+PI` | send `+VE` | send `+CA list` | send `+X*` or `-NN` | ※ | ※ | — | ※ | — | →C1 |
+| C3: WAIT_OPP | send `+PI` | send `+VE` | send `+CA list` | send `+X*` or `-NN` | ※ | ※ | update board / →C2 | →C2 | — | →C1 |
 
 **Legend**:
 
@@ -565,9 +567,7 @@ at a glance.
   CPU spontaneously sends `MOd?\r\n` / `PA\r\n` / `EN\r\n` and transitions to
   C3 / C3 / C1 respectively (a self-transition by the CPU, not driven by an
   incoming event).
-- ³ `CA` is optional. CPUs that don't implement it may return `-01` (Unknown
-  command).
-- ⁴ The CPU returns `+X*` / `-NN` only when it has a handler for that `X*`.
+- ³ The CPU returns `+X*` / `-NN` only when it has a handler for that `X*`.
   An `X*` without a handler is discarded without a response (§11; not covered
   by code `01` in §7.3).
 - Side assignment by `SB`/`SW` at game start: receiving `SB` makes the CPU

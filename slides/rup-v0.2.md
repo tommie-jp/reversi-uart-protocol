@@ -423,11 +423,11 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </div>
 <div>
 
-**受信（9 種）**
-`SB` `SW` `MO` `PA` `EB` `EW` `ED` `VE` `PI`
+**受信（10 種）**
+`SB` `SW` `MO` `PA` `EB` `EW` `ED` `VE` `PI` `CA`
 
 **送信**
-`MO` `PA` `+PI` `+VE02` `-00`
+`MO` `PA` `+PI` `+VE02` `+CA` `-00`
 
 **状態は 3 つ**
 待機 ／ 自分の手番 ／ 相手の手番
