@@ -203,6 +203,14 @@ style: |
   section.book img { mix-blend-mode: multiply; }
   /* Click target over a `![bg right:30%]` figure (a background cannot be a link). */
   a.bg-link-right30 { position: absolute; top: 0; right: 0; bottom: 0; width: 30%; display: block; z-index: 1; }
+  /* Appendix pages (class: book appendix): one diagram per page, as large as
+     the page allows; the body figures link here so it works offline. */
+  section.book.appendix .appendix-fig { text-align: center; margin: 4px 0 0; }
+  section.book.appendix .appendix-fig img { max-width: 100%; max-height: 500px; }
+  section.book.appendix .appendix-qr img { height: 440px; image-rendering: pixelated; }
+  section.book.appendix > p {
+    margin: 10px 0 0; text-align: right; font-size: 18px; color: var(--muted);
+  }
   section.book li::marker { color: var(--gold); }
   section.book ol li::marker { font-family: var(--serif); font-weight: 700; }
   /* Parts that carry their own colours. */
@@ -272,7 +280,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 <p class="obi-sub">受信 9 種・送信 5 種・状態 3 つ。最小実装に要ることだけを集めました。</p>
 </div>
 <div class="obi-qr">
-<img src="qr-github.png" alt="GitHub リポジトリの QR コード">
+<a href="#fig-qr"><img src="qr-github.png" alt="GitHub リポジトリの QR コード"></a>
 <span>GitHub</span>
 </div>
 </div>
@@ -280,6 +288,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 ---
 
 ## 作るもの: PC と UART で対局する CPU
+
+<a name="src-setup"></a>
 
 [![w:1100](../diagrams/test-setup.ja.png)][fig-setup]
 
@@ -428,6 +438,8 @@ M    O    d    3    \r   \n
 
 </div>
 <div>
+
+<a name="src-minimal"></a>
 
 [![w:440](../diagrams/minimal-impl.ja.png)][fig-minimal]
 
@@ -596,14 +608,67 @@ M    O    d    3    \r   \n
 </div>
 <div style="text-align: center;">
 
-![w:260](qr-github.png)
+<a name="src-qr"></a>
+
+[![w:260](qr-github.png)](#fig-qr)
 
 <p class="note">GitHub リポジトリ</p>
 
 </div>
 </div>
 
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-setup"></a>
+
+## 付録 A　テスト環境の構成図
+
+<div class="appendix-fig">
+
+![テスト環境の構成図](../diagrams/test-setup.ja.png)
+
+</div>
+
+[← 本文に戻る](#src-setup)　／　[GitHub で見る][gh-setup]
+
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-minimal"></a>
+
+## 付録 B　最小実装の構成図
+
+<div class="appendix-fig">
+
+![最小実装の構成図](../diagrams/minimal-impl.ja.png)
+
+</div>
+
+[← 本文に戻る](#src-minimal)　／　[GitHub で見る][gh-minimal]
+
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-qr"></a>
+
+## 付録 C　GitHub リポジトリの QR コード
+
+<div class="appendix-fig appendix-qr">
+
+![GitHub リポジトリの QR コード](qr-github.png)
+
+</div>
+
+[← 本文に戻る](#src-qr)　／　[GitHub で見る][gh-qr]
+
 [normal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-normal.pdf
 [readme-ja]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md
-[fig-setup]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/test-setup.ja.png
-[fig-minimal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/minimal-impl.ja.png
+[fig-setup]: #fig-setup
+[fig-minimal]: #fig-minimal
+[gh-setup]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/test-setup.ja.png
+[gh-minimal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/minimal-impl.ja.png
+[gh-qr]: https://github.com/tommie-jp/reversi-uart-protocol

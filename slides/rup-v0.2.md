@@ -203,6 +203,14 @@ style: |
   section.book img { mix-blend-mode: multiply; }
   /* Click target over a `![bg right:30%]` figure (a background cannot be a link). */
   a.bg-link-right30 { position: absolute; top: 0; right: 0; bottom: 0; width: 30%; display: block; z-index: 1; }
+  /* Appendix pages (class: book appendix): one diagram per page, as large as
+     the page allows; the body figures link here so it works offline. */
+  section.book.appendix .appendix-fig { text-align: center; margin: 4px 0 0; }
+  section.book.appendix .appendix-fig img { max-width: 100%; max-height: 500px; }
+  section.book.appendix .appendix-qr img { height: 440px; image-rendering: pixelated; }
+  section.book.appendix > p {
+    margin: 10px 0 0; text-align: right; font-size: 18px; color: var(--muted);
+  }
   section.book li::marker { color: var(--gold); }
   section.book ol li::marker { font-family: var(--serif); font-weight: 700; }
   /* Parts that carry their own colours. */
@@ -276,7 +284,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 <p class="obi-sub">この資料の内容は、最小実装ガイドと解説編の 2 冊に分けて書き直しました。</p>
 </div>
 <div class="obi-qr">
-<img src="qr-github.png" alt="GitHub リポジトリの QR コード">
+<a href="#fig-qr"><img src="qr-github.png" alt="GitHub リポジトリの QR コード"></a>
 <span>GitHub</span>
 </div>
 </div>
@@ -301,6 +309,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ## 規定する範囲は、赤い枠の中だけ
 
+<a name="src-scope"></a>
+
 [![w:1150](../diagrams/scope-wide.ja.png)][fig-scope]
 
 - **赤い枠**: RUP が規定する範囲。メッセージ書式とリンク層
@@ -321,6 +331,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 - **PC 側は市販品で足りる**: USB-UART 変換器を挿せば COM ポートとして見える
 - **人間がそのまま読める**: 端末ソフトで `PI` と打てば `+PI` が返る。ロジアナなしで一次デバッグできる
 - **速度は製作者が選ぶ**: 9600 / 38400 / 115200 bps。CPU が安定して動く範囲で決めてよい
+
+<a name="src-setup"></a>
 
 [![w:1000](../diagrams/test-setup.ja.png)][fig-setup]
 
@@ -401,6 +413,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 <div class="cols-wide">
 <div>
 
+<a name="src-minimal"></a>
+
 [![w:640](../diagrams/minimal-impl.ja.png)][fig-minimal]
 
 </div>
@@ -434,12 +448,14 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 | 送受信 | 独立（全二重）。`+VE…` を送っている最中も RX を取りこぼさない |
 | 盤面の持ち方 | `BO` の並び（行優先 64 文字）以外は自由。ビットボードでもよい |
 
+<a name="src-board"></a>
+
 ![bg right:30% contain](../diagrams/board-coord.ja.png)
 
 <!-- The figure is a background image, so lay a link over its area. -->
 <a class="bg-link-right30"
-  href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/board-coord.ja.png"
-  aria-label="座標の図を GitHub で大きく見る"></a>
+  href="#fig-board"
+  aria-label="座標の図を付録で大きく見る"></a>
 
 ---
 
@@ -489,6 +505,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 <div class="cols-wide">
 <div>
+
+<a name="src-state"></a>
 
 [![w:620](../diagrams/state-external-cpu.ja.png)][fig-state]
 
@@ -615,6 +633,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </div>
 <div>
 
+<a name="src-recovery"></a>
+
 [![h:500](../diagrams/flow-recovery.ja.png)][fig-recovery]
 
 </div>
@@ -692,19 +712,140 @@ Issue・PR・実装報告をお待ちしています
 </div>
 <div style="text-align: center;">
 
-![w:300](qr-github.png)
+<a name="src-qr"></a>
+
+[![w:300](qr-github.png)](#fig-qr)
 
 <p class="note">GitHub リポジトリ</p>
 
 </div>
 </div>
 
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-scope"></a>
+
+## 付録 A　規定する範囲の図
+
+<div class="appendix-fig">
+
+![規定する範囲の図](../diagrams/scope-wide.ja.png)
+
+</div>
+
+[← 本文に戻る](#src-scope)　／　[GitHub で見る][gh-scope]
+
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-setup"></a>
+
+## 付録 B　テスト環境の構成図
+
+<div class="appendix-fig">
+
+![テスト環境の構成図](../diagrams/test-setup.ja.png)
+
+</div>
+
+[← 本文に戻る](#src-setup)　／　[GitHub で見る][gh-setup]
+
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-minimal"></a>
+
+## 付録 C　最小実装の構成図
+
+<div class="appendix-fig">
+
+![最小実装の構成図](../diagrams/minimal-impl.ja.png)
+
+</div>
+
+[← 本文に戻る](#src-minimal)　／　[GitHub で見る][gh-minimal]
+
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-board"></a>
+
+## 付録 D　座標と BO 文字列の対応
+
+<div class="appendix-fig">
+
+![座標と BO 文字列の対応](../diagrams/board-coord.ja.png)
+
+</div>
+
+[← 本文に戻る](#src-board)　／　[GitHub で見る][gh-board]
+
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-state"></a>
+
+## 付録 E　CPU 側の状態遷移図
+
+<div class="appendix-fig">
+
+![CPU 側の状態遷移図](../diagrams/state-external-cpu.ja.png)
+
+</div>
+
+[← 本文に戻る](#src-state)　／　[GitHub で見る][gh-state]
+
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-recovery"></a>
+
+## 付録 F　リセットからの復帰の流れ
+
+<div class="appendix-fig">
+
+![リセットからの復帰の流れ](../diagrams/flow-recovery.ja.png)
+
+</div>
+
+[← 本文に戻る](#src-recovery)　／　[GitHub で見る][gh-recovery]
+
+---
+
+<!-- _class: book appendix -->
+
+<a name="fig-qr"></a>
+
+## 付録 G　GitHub リポジトリの QR コード
+
+<div class="appendix-fig appendix-qr">
+
+![GitHub リポジトリの QR コード](qr-github.png)
+
+</div>
+
+[← 本文に戻る](#src-qr)　／　[GitHub で見る][gh-qr]
+
 [readme-ja]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md
 [readme-en]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.md
 [kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
 [review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
-[fig-scope]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/scope-wide.ja.png
-[fig-setup]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/test-setup.ja.png
-[fig-minimal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/minimal-impl.ja.png
-[fig-state]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/state-external-cpu.ja.png
-[fig-recovery]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/flow-recovery.ja.png
+[fig-scope]: #fig-scope
+[fig-setup]: #fig-setup
+[fig-minimal]: #fig-minimal
+[fig-state]: #fig-state
+[fig-recovery]: #fig-recovery
+[gh-scope]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/scope-wide.ja.png
+[gh-setup]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/test-setup.ja.png
+[gh-minimal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/minimal-impl.ja.png
+[gh-board]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/board-coord.ja.png
+[gh-state]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/state-external-cpu.ja.png
+[gh-recovery]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/flow-recovery.ja.png
+[gh-qr]: https://github.com/tommie-jp/reversi-uart-protocol
