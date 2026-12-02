@@ -379,7 +379,8 @@ IO_PORT "uart_rx" IO_TYPE=LVCMOS33;
 <style scoped>
 table { font-size: 17px; }
 th, td { padding: 4px 10px; }
-td:nth-child(1), td:nth-child(3), td:nth-child(4) { white-space: nowrap; }
+td:nth-child(1), td:nth-child(3) { white-space: nowrap; }
+.note { font-size: 17px; }
 </style>
 
 基板の USB を使わないときや、Tang Nano 9K 以外の FPGA では、USB-UART 変換器をつなぐ。
@@ -389,11 +390,12 @@ td:nth-child(1), td:nth-child(3), td:nth-child(4) { white-space: nowrap; }
 | --- | --- | --- | --- | --- |
 | 秋月電子 | FT234X 超小型 USB シリアル変換モジュール（AE-FT234X） | 780 円 | 3.3V（入力は 5V トレラント） | [akizukidenshi.com/catalog/g/g108461/][akizuki-ft234x] |
 | 秋月電子 | FT234X+ADuM121N 使用 絶縁 USB シリアル変換モジュール（AE-FT234X-ISO） | 1,100 円 | 1.8〜5V | [akizukidenshi.com/catalog/g/g114652/][akizuki-ft234x-iso] |
-| AliExpress | CP2102 USB-UART 変換モジュール（micro USB、5 ピン） | 151 円 | 3.3V | [ja.aliexpress.com/item/32796844759.html][ali-cp2102] |
-| AliExpress | FT232RL USB-TTL シリアルアダプタ（Mini USB） | 433 円 | 3.3V／5V（ジャンパで 3.3V にする） | [ja.aliexpress.com/item/1005002911529079.html][ali-ft232rl] |
+| AliExpress | CJMCU CP2102 UART TTL モジュール（Type-C、6 ピン） | 534 円 | 3.3V | [ja.aliexpress.com/item/1005008647206977.html][ali-cp2102] |
+| AliExpress | TZT FT232RL USB-TTL シリアルアダプタ（Type-C） | 200 円 | 3.3V／5V（使う前に 3.3V 側か確かめる） | [ja.aliexpress.com/item/32650148276.html][ali-ft232rl] |
 
-<p class="note">秋月電子は税込。AliExpress はセール価格で、送料・通常価格（151 円は 167 円、433 円は 462 円）・在庫は出品で変わる。
-AliExpress の電圧は出品の説明による。</p>
+<!-- markdownlint-disable-next-line MD013 -->
+<p class="note">秋月電子は税込。AliExpress は USB Type-C の選択肢のセール価格で、送料・通常価格（534 円は 599 円、200 円は 218 円）・在庫は出品で変わる。
+AliExpress の電圧は出品の説明と、使っているチップによる。</p>
 
 ---
 
@@ -961,5 +963,5 @@ GUI → エンジン
 [nboard-site]: https://www.orbanova.com/nboard/
 [akizuki-ft234x]: https://akizukidenshi.com/catalog/g/g108461/
 [akizuki-ft234x-iso]: https://akizukidenshi.com/catalog/g/g114652/
-[ali-cp2102]: https://ja.aliexpress.com/item/32796844759.html
-[ali-ft232rl]: https://ja.aliexpress.com/item/1005002911529079.html
+[ali-cp2102]: https://ja.aliexpress.com/item/1005008647206977.html
+[ali-ft232rl]: https://ja.aliexpress.com/item/32650148276.html
