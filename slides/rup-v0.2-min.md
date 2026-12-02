@@ -137,6 +137,12 @@ M    O    d    3    \r   \n
 
 <p class="note" style="text-align: center;">初期局面。黄色のマスが <code>MOf5</code> の位置</p>
 
+<!-- markdownlint-disable MD013 -->
+<p class="note">ルール:
+<a href="https://www.megahouse.co.jp/othello/what/">オセロ公式サイト「オセロってなに？」</a>（日本語）<br>
+<a href="https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english">世界オセロ連盟 Official Rules</a>（英語）</p>
+<!-- markdownlint-enable MD013 -->
+
 </div>
 <div>
 
