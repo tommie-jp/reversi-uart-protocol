@@ -97,19 +97,19 @@ section.cover a { color: #d7e6dd; }
   mask-composite: intersect;
 }
 .cover-art img { height: 548px; width: auto; max-width: none; }
-.cover-text { position: absolute; left: 620px; right: 64px; top: 48px; }
+.cover-text { position: absolute; left: 620px; right: 64px; top: 40px; }
 .cover-text p { margin: 0; }
 .cover-label {
   font-family: "DejaVu Sans Mono", monospace; font-size: 20px; letter-spacing: 0.18em;
   color: #c9a227; padding-bottom: 14px; border-bottom: 2px solid #c9a227; display: inline-block;
 }
 h1.cover-title {
-  margin: 14px 0 0; padding: 0; color: #f2f5f3; font-size: 132px; font-weight: 900; line-height: 1;
+  margin: 14px 0 0; padding: 0; color: #f2f5f3; font-size: 120px; font-weight: 900; line-height: 1;
   letter-spacing: 0.02em;
 }
 h1.cover-title span { display: block; margin-top: 8px; font-size: 54px; line-height: 1.1; letter-spacing: 0.06em; }
 .cover-sub { margin-top: 16px !important; font-size: 26px; color: #b7cfc1; }
-.cover-author { margin-top: 22px !important; font-size: 22px; color: #d7e6dd; display: flex; align-items: center; gap: 4px; }
+.cover-author { margin-top: 18px !important; font-size: 22px; color: #d7e6dd; display: flex; align-items: center; gap: 4px; }
 .cover-author .avatar { height: 44px; margin-right: 10px; }
 .cover-edition { margin-top: 6px !important; font-size: 18px; color: #b7cfc1; }
 .cover-note { margin-top: 12px !important; font-size: 13px; line-height: 1.55; color: #a9c0b2; }
@@ -190,3 +190,26 @@ section.book .flow-box { background: #f7f3ea; border-color: var(--rule); border-
 /* The code inside the flow box shares the box; no second bar or background. */
 section.book .flow-box pre { border-left: none; background: none; }
 section.book .flow-box .legend { background: #fffdf5; border-color: var(--gold); }
+
+/* Chapter title pages (class: book chapter): dark like the cover, gold rules. */
+section.book.chapter {
+  justify-content: center; padding-left: 120px;
+  color: #f2f5f3;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%231b3a2a' stroke-width='2' opacity='.55'%3E%3Cpath d='M0 20H14L20 14V0M40 26H28L22 32V40'/%3E%3C/g%3E%3Cg fill='%231b3a2a' opacity='.55'%3E%3Ccircle cx='14' cy='20' r='2.5'/%3E%3Ccircle cx='28' cy='26' r='2.5'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #10261b, #07110c);
+}
+section.book.chapter footer { display: none; }
+section.book.chapter::after { color: #c9a227; }
+section.book.chapter h1 {
+  margin: 0; padding: 0 0 20px; display: inline-block;
+  font-family: "Noto Serif CJK JP", serif; font-weight: 700; font-size: 60px;
+  letter-spacing: 0.06em; color: #f2f5f3; border-bottom: 2px solid #c9a227;
+}
+section.book.chapter h1::before {
+  content: "REVERSI UART PROTOCOL"; display: block; margin-bottom: 18px;
+  font-family: "DejaVu Sans Mono", monospace; font-size: 18px; font-weight: 400;
+  letter-spacing: 0.18em; color: #c9a227;
+}
+/* Closing page (class: book title): keep the paper look, centred vertically. */
+section.book.title { justify-content: center; }

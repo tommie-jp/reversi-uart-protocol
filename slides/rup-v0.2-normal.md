@@ -3,6 +3,7 @@ marp: true
 theme: rup
 size: 16:9
 paginate: true
+class: book
 lang: ja
 title: リバーシ UART プロトコル (RUP) 解説編 ドラフト v0.2
 description: 最小実装ガイドの続き。任意の機能、異常系、ネットワーク対戦、設計の理由の概要
@@ -11,45 +12,39 @@ footer: RUP ドラフト v0.2 解説編 ／ 正式な仕様書ではありませ
 ---
 
 <!-- markdownlint-disable MD025 MD033 -->
+<!-- _class: cover -->
 <!-- _paginate: false -->
 <!-- _footer: "" -->
 
-<style scoped>
-section {
-  padding: 0;
-  background: linear-gradient(135deg, #10261b, #07110c);
-}
-</style>
+<div class="cover-art">
+<img src="../doc/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
+</div>
 
-![bg contain](../doc/images/social-preview.ja.png)
+<div class="cover-text">
+<p class="cover-label">REVERSI UART PROTOCOL</p>
+<h1 class="cover-title">RUP<span>解説編</span></h1>
+<p class="cover-sub">リバーシ UART プロトコル (RUP) の、<br>最小実装の先にある機能と設計の理由</p>
+<p class="cover-author">
+<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
+tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
+</p>
+<p class="cover-edition">ドラフト v0.2 ／ 2026-12-02</p>
+<!-- markdownlint-disable MD013 -->
+<p class="cover-note"><strong>この資料は正式な仕様書ではありません。</strong>概要を説明するためのものです。正式な仕様は
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md">README.ja.md</a>
+です。<br>「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
+<!-- markdownlint-enable MD013 -->
+</div>
 
----
-
-<!-- _class: title -->
-<!-- _paginate: false -->
-<!-- _footer: "" -->
-
-# RUP 解説編
-
-リバーシ UART プロトコル (RUP) の、最小実装の先にある機能と設計の理由
-
-ドラフト v0.2 ／ 2026-12-02
-
-<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
-
-<p class="note"><strong>この資料は正式な仕様書ではありません。</strong>概要を説明するためのものです。
-正式な仕様は GitHub の
-<!-- markdownlint-disable-next-line MD013 -->
-<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md"><code>README.ja.md</code></a>
-です。<br>
-「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
-
-<div class="title-qr">
-
-![w:160](qr-github.png)
-
-GitHub
-
+<div class="cover-obi">
+<div>
+<p class="obi-catch">最小実装の、その先へ。</p>
+<p class="obi-sub">任意の機能・異常系・ネットワーク対戦・設計の理由を、ひととおり。</p>
+</div>
+<div class="obi-qr">
+<img src="qr-github.png" alt="GitHub リポジトリの QR コード">
+<span>GitHub</span>
+</div>
 </div>
 
 ---
@@ -79,7 +74,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 1. 設計の理由
 
@@ -146,7 +141,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 2. 任意の機能
 
@@ -212,7 +207,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 3. 異常系
 
@@ -301,7 +296,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 4. ネットワーク対戦
 
@@ -335,7 +330,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 5. v0.3 に向けて
 
@@ -356,7 +351,7 @@ GitHub
 
 ---
 
-<!-- _class: title -->
+<!-- _class: book title -->
 
 ## フィードバック募集中
 

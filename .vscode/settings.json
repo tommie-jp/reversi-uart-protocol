@@ -1,3 +1,6 @@
 {
-  "markdown.marp.themes": ["./slides/rup-theme.css"]
+  "markdown.marp.themes": [
+    "./slides/rup-theme.css"
+  ],
+  "markdown.marp.html": "all"
 }
