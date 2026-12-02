@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 
 targets=("$@")
 if [ ${#targets[@]} -eq 0 ]; then
-  targets=(rup-v0.2-min rup-v0.2-normal)
+  targets=(rup-v0.2-min rup-v0.2-normal rup-v0.2)
 fi
 
 for name in "${targets[@]}"; do

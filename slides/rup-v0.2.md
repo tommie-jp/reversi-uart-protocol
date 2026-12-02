@@ -1,76 +1,54 @@
 ---
 marp: true
-theme: default
+theme: rup
 size: 16:9
 paginate: true
+class: book
 lang: ja
 title: リバーシ UART プロトコル (RUP) ドラフト v0.2
 description: 自作 CPU と PC を UART でつなぎ、リバーシを対局させるためのプロトコル仕様
 author: tommie.jp
-style: |
-  section {
-    font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
-    font-size: 26px;
-    padding: 48px 64px;
-    color: #1a202c;
-  }
-  h1 { font-size: 40px; color: #2b6cb0; }
-  h2 { font-size: 34px; color: #2b6cb0; border-bottom: 3px solid #2b6cb0; padding-bottom: 4px; }
-  code { font-size: 0.9em; }
-  pre { font-size: 20px; line-height: 1.35; }
-  table { font-size: 21px; }
-  th { background: #e3f2fd; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-  .cols-wide { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; align-items: start; }
-  .note { font-size: 20px; color: #4a5568; }
-  section.title { justify-content: center; }
-  .title-qr { position: absolute; right: 64px; bottom: 48px; text-align: center; font-size: 18px; color: #4a5568; }
-  .title-qr p { margin: 0; }
-  .avatar { height: 56px; border-radius: 50%; vertical-align: middle; margin-right: 12px; }
-  section.title h1 { font-size: 52px; }
-  section.chapter { justify-content: center; background: #2b6cb0; color: #fff; }
-  section.chapter h1 { color: #fff; font-size: 48px; }
+footer: リバーシ UART プロトコル (RUP) ドラフト v0.2
 ---
 
 <!-- markdownlint-disable MD025 MD033 -->
+<!-- _class: cover -->
 <!-- _paginate: false -->
 <!-- _footer: "" -->
 
-<style scoped>
-section {
-  padding: 0;
-  background: linear-gradient(135deg, #10261b, #07110c);
-}
-</style>
+<style scoped>h1.cover-title span { font-size: 44px; }</style>
 
-![bg contain](../doc/images/social-preview.ja.png)
+<div class="cover-art">
+<img src="../doc/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
+</div>
 
----
-
-<!-- _class: title -->
-<!-- _paginate: false -->
-
-# リバーシ UART プロトコル (RUP)
-
-自作 CPU を PC に UART でつないで対局させるための通信仕様
-
-ドラフト v0.2 ／ 2026-12-01
-
-<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
-
-<p class="note"><strong>新しい版があります。</strong>初めて実装する方は
-<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf"><code>rup-v0.2-min.pdf</code></a>
+<div class="cover-text">
+<p class="cover-label">REVERSI UART PROTOCOL</p>
+<h1 class="cover-title">RUP<span>リバーシ UART プロトコル</span></h1>
+<p class="cover-sub">自作 CPU を PC に UART でつないで<br>対局させるための通信仕様</p>
+<p class="cover-author">
+<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
+tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
+</p>
+<p class="cover-edition">ドラフト v0.2 ／ 2026-12-01</p>
+<!-- markdownlint-disable MD013 -->
+<p class="cover-note"><strong>新しい版があります。</strong>初めて実装する方は
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf">rup-v0.2-min.pdf</a>
 （最小実装ガイド）、続きは
-<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-normal.pdf"><code>rup-v0.2-normal.pdf</code></a>
-（解説編）をご覧ください。<br>
-「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-normal.pdf">rup-v0.2-normal.pdf</a>
+（解説編）をご覧ください。<br>「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
+<!-- markdownlint-enable MD013 -->
+</div>
 
-<div class="title-qr">
-
-![w:160](qr-github.png)
-
-GitHub
-
+<div class="cover-obi">
+<div>
+<p class="obi-catch">はじめての方は、最小実装ガイドから。</p>
+<p class="obi-sub">この資料の内容は、最小実装ガイドと解説編の 2 冊に分けて書き直しました。</p>
+</div>
+<div class="obi-qr">
+<img src="qr-github.png" alt="GitHub リポジトリの QR コード">
+<span>GitHub</span>
+</div>
 </div>
 
 ---
@@ -101,7 +79,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 1. なぜ UART か
 
@@ -114,7 +92,7 @@ GitHub
 - **人間がそのまま読める**: 端末ソフトで `PI` と打てば `+PI` が返る。ロジアナなしで一次デバッグできる
 - **速度は製作者が選ぶ**: 9600 / 38400 / 115200 bps。CPU が安定して動く範囲で決めてよい
 
-![w:1100](../diagrams/test-setup.ja.png)
+![w:1000](../diagrams/test-setup.ja.png)
 
 ---
 
@@ -182,7 +160,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 2. 最小実装
 
@@ -230,7 +208,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 3. 正常フロー
 
@@ -277,7 +255,7 @@ GitHub
 <div class="cols-wide">
 <div>
 
-![w:680](../diagrams/state-external-cpu.ja.png)
+![w:620](../diagrams/state-external-cpu.ja.png)
 
 </div>
 <div>
@@ -328,7 +306,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 4. 異常系
 
@@ -402,7 +380,7 @@ GitHub
 </div>
 <div>
 
-![h:540](../diagrams/flow-recovery.ja.png)
+![h:500](../diagrams/flow-recovery.ja.png)
 
 </div>
 </div>
@@ -425,7 +403,7 @@ GitHub
 
 ---
 
-<!-- _class: chapter -->
+<!-- _class: book chapter -->
 
 # 5. v0.2 → v0.3 で決めたいこと
 
@@ -459,7 +437,7 @@ GitHub
 
 ---
 
-<!-- _class: title -->
+<!-- _class: book title -->
 
 ## フィードバック募集中
 
