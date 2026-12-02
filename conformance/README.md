@@ -17,8 +17,9 @@ no programming language and no test framework.
 - Section numbers (§) refer to [README.md](../README.md)
 
 > This folder holds data only. The program that runs the vectors (the runner) is
-> not included; it will live in a separate repository. For the background, see
-> [docs/対応ツール検討.md](../docs/対応ツール検討.md) (Japanese).
+> not included; it will live in rup-tools. For the background, see
+> [対応ツール検討.md](https://github.com/tommie-jp/rup-tools/blob/main/docs/対応ツール検討.md)
+> in rup-tools (Japanese).
 
 ## Example
 

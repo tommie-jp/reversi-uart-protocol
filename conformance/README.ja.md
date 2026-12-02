@@ -13,8 +13,9 @@
 - 節番号（§）は [README.ja.md](../README.ja.md) のもの
 
 > このフォルダにあるのはデータだけで、ベクタを流すプログラム（実行器）は含まない。
-> 実行器は別のリポジトリで作る予定。経緯は
-> [docs/対応ツール検討.md](../docs/対応ツール検討.md) を参照。
+> 実行器は rup-tools で作る予定。経緯は、同じリポジトリの
+> [対応ツール検討.md](https://github.com/tommie-jp/rup-tools/blob/main/docs/対応ツール検討.md)
+> を参照。
 
 ## 例
 
