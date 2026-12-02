@@ -11,33 +11,39 @@ footer: RUP ドラフト v0.2 最小実装ガイド ／ 正式な仕様は READM
 ---
 
 <!-- markdownlint-disable MD025 MD033 -->
-<!-- _class: title -->
+<!-- _class: cover -->
 <!-- _paginate: false -->
 <!-- _footer: "" -->
 
-<img class="title-image" src="../doc/images/social-preview.ja.png" alt="RUP のイメージ画像">
+<div class="cover-art">
+<img src="../doc/images/social-preview.ja.png" alt="自作 CPU と PC を UART でつなぐ図">
+</div>
 
-# RUP 最小実装ガイド
-
-リバーシ UART プロトコル (RUP) を、
-自作 CPU に初めて実装する人へ
-
-ドラフト v0.2 ／ 2026-12-02
-
-<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
-
+<div class="cover-text">
+<p class="cover-label">REVERSI UART PROTOCOL</p>
+<h1 class="cover-title">RUP<span>最小実装ガイド</span></h1>
+<p class="cover-sub">自作 CPU に、はじめて実装する人へ</p>
+<p class="cover-author">
+<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
+tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
+</p>
+<p class="cover-edition">ドラフト v0.2 ／ 2026-12-02</p>
 <!-- markdownlint-disable MD013 -->
-<p class="note">この資料は必須コマンドだけを説明します。正式な仕様は GitHub の
-<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md"><code>README.ja.md</code></a>
+<p class="cover-note">この資料は必須コマンドだけを説明します。正式な仕様は
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md">README.ja.md</a>
 です。<br>「オセロ」は株式会社メガハウスの登録商標です。本資料では一般名詞の「リバーシ」を使います。</p>
 <!-- markdownlint-enable MD013 -->
+</div>
 
-<div class="title-qr">
-
-![w:160](qr-github.png)
-
-GitHub
-
+<div class="cover-obi">
+<div>
+<p class="obi-catch">読み終えたら、RTL を書きはじめられる。</p>
+<p class="obi-sub">受信 9 種・送信 5 種・状態 3 つ。最小実装に要ることだけを集めました。</p>
+</div>
+<div class="obi-qr">
+<img src="qr-github.png" alt="GitHub リポジトリの QR コード">
+<span>GitHub</span>
+</div>
 </div>
 
 ---

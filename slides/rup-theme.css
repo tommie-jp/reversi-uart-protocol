@@ -31,7 +31,6 @@ section.title h1 { font-size: 52px; }
 .title-qr p { margin: 0; }
 /* Keep the title-page notes clear of the QR code in the bottom-right corner. */
 section.title p.note { max-width: 920px; }
-.title-image { position: absolute; top: 56px; right: 64px; width: 500px; border-radius: 8px; }
 .avatar { height: 56px; border-radius: 50%; vertical-align: middle; margin-right: 12px; }
 
 section.chapter { justify-content: center; background: #2b6cb0; color: #fff; }
@@ -78,3 +77,51 @@ table.board td { background: #c6f6d5; }
 table.board td.b { background: #1a202c; color: #fff; }
 table.board td.w { background: #fff; }
 table.board td.m { background: #fefcbf; }
+
+/* Book-cover style title page (class: cover). Colours follow doc/images/social-preview. */
+section.cover {
+  padding: 0;
+  color: #f2f5f3;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%231b3a2a' stroke-width='2' opacity='.55'%3E%3Cpath d='M0 20H14L20 14V0M40 26H28L22 32V40'/%3E%3C/g%3E%3Cg fill='%231b3a2a' opacity='.55'%3E%3Ccircle cx='14' cy='20' r='2.5'/%3E%3Ccircle cx='28' cy='26' r='2.5'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, #10261b, #07110c);
+}
+section.cover a { color: #d7e6dd; }
+.cover-art {
+  position: absolute; left: 36px; top: 28px; width: 548px; height: 548px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.cover-art img { height: 548px; width: auto; max-width: none; }
+.cover-text { position: absolute; left: 620px; right: 64px; top: 48px; }
+.cover-text p { margin: 0; }
+.cover-label {
+  font-family: "DejaVu Sans Mono", monospace; font-size: 20px; letter-spacing: 0.18em;
+  color: #c9a227; padding-bottom: 14px; border-bottom: 2px solid #c9a227; display: inline-block;
+}
+h1.cover-title {
+  margin: 14px 0 0; padding: 0; color: #f2f5f3; font-size: 132px; font-weight: 900; line-height: 1;
+  letter-spacing: 0.02em;
+}
+h1.cover-title span { display: block; margin-top: 8px; font-size: 54px; line-height: 1.1; letter-spacing: 0.06em; }
+.cover-sub { margin-top: 16px !important; font-size: 26px; color: #b7cfc1; }
+.cover-author { margin-top: 22px !important; font-size: 22px; color: #d7e6dd; display: flex; align-items: center; gap: 4px; }
+.cover-author .avatar { height: 44px; margin-right: 10px; }
+.cover-edition { margin-top: 6px !important; font-size: 18px; color: #8fae9c; }
+.cover-note { margin-top: 12px !important; font-size: 13px; line-height: 1.55; color: #6f8f7d; }
+.cover-obi {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 64px;
+  background: linear-gradient(90deg, #c9a227, #e0bb45); color: #10261b;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
+}
+.cover-obi p { margin: 0; }
+.obi-catch { font-size: 34px; font-weight: 900; letter-spacing: 0.04em; }
+.obi-sub { margin-top: 6px !important; font-size: 18px; font-weight: 500; }
+.obi-qr { display: flex; flex-direction: column; align-items: center; background: #fff; padding: 6px 6px 2px; border-radius: 6px; }
+.obi-qr img { width: 76px; height: 76px; }
+.obi-qr span { font-size: 11px; color: #10261b; }
