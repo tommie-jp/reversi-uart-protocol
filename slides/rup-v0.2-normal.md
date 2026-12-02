@@ -367,7 +367,8 @@ IO_PORT "uart_rx" IO_TYPE=LVCMOS33;
 
 <p class="note">出典: Sipeed の <a href="https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_Nano_9k_3672_Schematic.pdf">回路図</a>
 （VCCO0_1_2_3V3、VCCO3_1V8、FPGA_TX／FPGA_RX）と
-<a href="https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-Doc/questions.html">FAQ</a></p>
+<a href="https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-Doc/questions.html">FAQ</a>。
+実機では確かめていません</p>
 
 </div>
 </div>
@@ -396,6 +397,11 @@ td:nth-child(1), td:nth-child(3) { white-space: nowrap; }
 <!-- markdownlint-disable-next-line MD013 -->
 <p class="note">秋月電子は税込。AliExpress は USB Type-C の選択肢のセール価格で、送料・通常価格（534 円は 599 円、200 円は 218 円）・在庫は出品で変わる。
 AliExpress の電圧は出品の説明と、使っているチップによる。</p>
+
+<p class="note"><strong>ここに挙げた変換器は、実際に Tang Nano 9K につないで確かめてはいません。</strong>
+使えた／使えなかったのご報告や、おすすめの変換器を
+<a href="https://github.com/tommie-jp/reversi-uart-protocol/issues">GitHub の Issue</a>
+でお寄せください。</p>
 
 ---
 
