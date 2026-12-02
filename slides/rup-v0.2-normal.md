@@ -269,7 +269,7 @@ style: |
 <img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
 tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </p>
-<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v1.0.0 ／ 2026-12-02</p>
+<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.1 ／ 2026-12-02</p>
 <!-- markdownlint-disable MD013 -->
 <p class="cover-note"><strong>この資料は正式な仕様書ではありません。</strong>概要を説明するためのものです。正式な仕様は
 <a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md">README.ja.md</a>
