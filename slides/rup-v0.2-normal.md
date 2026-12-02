@@ -291,7 +291,10 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ## この資料の位置づけ
 
-<style scoped>table code { white-space: nowrap; }</style>
+<style scoped>
+table code { white-space: nowrap; }
+th:first-child { width: 210px; }
+</style>
 
 | 資料 | 読む人 | 内容 |
 | --- | --- | --- |
@@ -509,6 +512,12 @@ GUI → エンジン
 
 ## `RE` を使うなら、状態は 4 つになる
 
+<style scoped>
+table { font-size: 18px; }
+li { font-size: 21px; }
+.note { font-size: 17px; margin-top: 10px; }
+</style>
+
 <div class="cols-wide">
 <div>
 
@@ -529,6 +538,11 @@ GUI → エンジン
 - C1〜C3 は、最小実装ガイドの「待機・自分の手番・相手の手番」と同じ
 - `EN` を送ったら C1 に戻る
 - 内部の状態の持ち方は自由
+
+<p class="note"><strong>コマンド・レスポンス方式</strong>（ホスト主導）に従う。
+FPGA の通信でよく使う作り方で、PC が始め、CPU は受けた行に応じて動く。
+自分の手も <code>SB</code> や相手の <code>MO</code> への応答で、
+自分から送るのは任意の <code>RE</code>・<code>RS</code> だけ。</p>
 
 </div>
 </div>
