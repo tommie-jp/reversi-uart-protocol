@@ -21,7 +21,7 @@ footer: RUP ドラフト v0.2 最小実装ガイド ／ 正式な仕様は READM
 
 ドラフト v0.2 ／ 2026-12-02
 
-tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
+<img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">tommie.jp ([@tommie-jp](https://github.com/tommie-jp))
 
 <!-- markdownlint-disable MD013 -->
 <p class="note">この資料は必須コマンドだけを説明します。正式な仕様は GitHub の
