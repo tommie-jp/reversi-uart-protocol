@@ -291,6 +291,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ## この資料の位置づけ
 
+<style scoped>table code { white-space: nowrap; }</style>
+
 | 資料 | 読む人 | 内容 |
 | --- | --- | --- |
 | 最小実装ガイド [`rup-v0.2-min.pdf`][min] | 初めて実装する人 | 必須コマンドだけ |
