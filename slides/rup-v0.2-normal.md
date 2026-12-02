@@ -403,6 +403,8 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 - 強制力はない。CPU どうしで揃えると、PC 側のツールを共通にできる
 - `XH` は手だけを返し、評価値は返さない。FPGA で評価値を 10 進に直す負担を避けるため
 - 対応しない `X*` を受けた CPU は、応答せずに捨てる
+- **NBoard** は、リバーシのエンジン（Edax など）と GUI をつなぐテキストのプロトコル。
+  RUP の `XS`・`XH` と `ST`・`NC` は、NBoard のコマンドを手本にした（[NBoard Protocol 概要][nboard]）
 
 ---
 
@@ -608,3 +610,4 @@ Issue・PR・実装報告をお待ちしています
 [readme-en]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.md
 [kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
 [review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
+[nboard]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/NBoard-Protocol%E6%A6%82%E8%A6%81.md
