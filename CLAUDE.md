@@ -9,6 +9,8 @@ Reversi UART Protocol (RUP) — UART 上のリバーシ通信プロトコル仕�
 - `diagrams/` — PlantUML ソースと生成 PNG
   - `<name>.en.puml` → `<name>.en.png`（英語版）
   - `<name>.ja.puml` → `<name>.ja.png`（日本語版）
+- `conformance/` — 適合試験の試験ベクタ（`vectors-v02.json`）と、その形式の説明
+  （`README.md` / `README.ja.md`。**両方を直す**）
 - `docs/` — 検討資料（`検討事項.md` / `設計レビュー.md` / `NBoard-*.md`）とイメージ画像（`docs/images/`）
 - `doc/` — 2026-12-02 に `docs/` へ改名した古いフォルダ。配布済みの PDF などの古い URL のために、
   「移動しました」の案内のページと画像の写しだけを残している。**編集しない**
