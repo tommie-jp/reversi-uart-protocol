@@ -125,3 +125,66 @@ h1.cover-title span { display: block; margin-top: 8px; font-size: 54px; line-hei
 .obi-qr { display: flex; flex-direction: column; align-items: center; background: #fff; padding: 6px 6px 2px; border-radius: 6px; }
 .obi-qr img { width: 76px; height: 76px; }
 .obi-qr span { font-size: 11px; color: #10261b; }
+
+/* Book-page style for content slides (class: book). Paper, running head and
+   folio like a printed technical book; colours follow the cover. */
+section.book {
+  --ink: #1f2a24; --green: #10261b; --leaf: #1f7a4a; --gold: #b8901c;
+  --paper: #fbf8f1; --paper2: #f3eee2; --rule: #d9cfb8; --muted: #5f7468;
+  padding: 62px 64px 50px;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(60, 40, 10, 0.10), rgba(60, 40, 10, 0) 36px),
+    linear-gradient(180deg, var(--paper), var(--paper2));
+}
+/* Running head (hashira): the footer text, moved to the top with a gold rule. */
+section.book footer {
+  top: 22px; bottom: auto; left: 64px; right: 64px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--gold);
+  font-family: "Noto Serif CJK JP", serif; font-size: 14px; letter-spacing: 0.08em;
+  color: var(--muted);
+}
+/* Folio (page number), centred at the bottom between two short rules. */
+section.book::after {
+  content: "— " attr(data-marpit-pagination) " —";
+  left: 50%; right: auto; bottom: 16px; transform: translateX(-50%);
+  font-family: "Noto Serif CJK JP", serif; font-size: 16px; letter-spacing: 0.1em;
+  color: var(--gold);
+}
+section.book h2 {
+  position: relative; margin: 0 0 14px; padding: 0 0 8px 22px;
+  font-family: "Noto Serif CJK JP", serif; font-weight: 700; font-size: 34px;
+  color: var(--green); border-bottom: 1px solid var(--rule);
+}
+section.book h2::before {
+  content: ""; position: absolute; left: 0; top: 0.22em; width: 8px; height: 1.0em;
+  background: var(--gold);
+}
+section.book h3 {
+  font-family: "Noto Serif CJK JP", serif; color: var(--green);
+}
+section.book strong { color: var(--green); }
+section.book a { color: var(--leaf); }
+section.book code { background: #ece5d3; color: #3b2f12; border-radius: 3px; }
+section.book pre {
+  background: #f1ebdd; border-left: 4px solid var(--gold); border-radius: 2px;
+}
+section.book pre code { background: none; color: var(--ink); }
+section.book table { border-collapse: collapse; }
+section.book th {
+  background: var(--green); color: #f2f5f3; font-weight: 600; border-color: var(--green);
+}
+section.book td { background: #fffdf8; border-color: var(--rule); }
+section.book tr:nth-child(2n) td { background: #f6f1e5; }
+section.book th code { background: rgba(255, 255, 255, 0.15); color: #f2f5f3; }
+section.book .note { color: var(--muted); }
+section.book li::marker { color: var(--gold); }
+section.book ol li::marker { font-family: "Noto Serif CJK JP", serif; font-weight: 700; }
+/* Parts that carry their own colours. */
+section.book table.board th { background: #e6efe9; color: var(--green); border-color: #2d3748; }
+section.book table.board td { background: #c6f6d5; border-color: #2d3748; }
+section.book table.board td.b { background: #1a202c; }
+section.book table.board td.w { background: #fff; }
+section.book table.board td.m { background: #fefcbf; }
+section.book .flow-box { background: #f1ebdd; border-color: var(--rule); border-left: 4px solid var(--gold); }
+section.book .flow-box .legend { background: #fffaf0; border-color: var(--gold); }

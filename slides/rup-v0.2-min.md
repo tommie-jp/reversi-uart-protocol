@@ -3,6 +3,7 @@ marp: true
 theme: rup
 size: 16:9
 paginate: true
+class: book
 lang: ja
 title: リバーシ UART プロトコル (RUP) 最小実装ガイド ドラフト v0.2
 description: 自作 CPU を RUP に対応させるために、最初に実装する必須コマンドだけをまとめた資料
