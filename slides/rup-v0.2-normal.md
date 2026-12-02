@@ -330,12 +330,25 @@ th:first-child { width: 210px; }
 
 ## UART なら、どんな自作 CPU にも付けられる
 
+<style scoped>
+table { font-size: 17px; }
+th, td { padding: 4px 10px; }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+</style>
+
 - **回路が小さい**: 送受信とも数十 FF とボーレートカウンタで済む。ディスクリートでも組める
 - **PC 側は市販品で足りる**: USB-UART 変換器を挿せば COM ポートとして見える
 - **人間がそのまま読める**: 端末ソフトで `PI` と打てば `+PI` が返る。ロジアナなしで最初のデバッグができる
 - **速度は製作者が選ぶ**: 9600 / 38400 / 115200 bps。CPU が安定して動く範囲で決めてよい
 
 目標は、CPU 製作者が **仕様書 1 本で実装できる** ことです。
+
+USB-UART 変換器の例（秋月電子通商。価格は 2026-12-02 時点の税込）
+
+| 商品 | 価格 | I/O 電圧 | 商品ページ |
+| --- | --- | --- | --- |
+| FT234X 超小型 USB シリアル変換モジュール（AE-FT234X） | 780 円 | 3.3V（入力は 5V トレラント） | [akizukidenshi.com/catalog/g/g108461/][akizuki-ft234x] |
+| FT234X+ADuM121N 使用 絶縁 USB シリアル変換モジュール（AE-FT234X-ISO） | 1,100 円 | 1.8〜5V | [akizukidenshi.com/catalog/g/g114652/][akizuki-ft234x-iso] |
 
 ---
 
@@ -902,3 +915,5 @@ GUI → エンジン
 [gh-qr]: https://github.com/tommie-jp/reversi-uart-protocol
 [edax-nboard]: https://github.com/abulmo/edax-reversi/blob/master/src/nboard.c
 [nboard-site]: https://www.orbanova.com/nboard/
+[akizuki-ft234x]: https://akizukidenshi.com/catalog/g/g108461/
+[akizuki-ft234x-iso]: https://akizukidenshi.com/catalog/g/g114652/
