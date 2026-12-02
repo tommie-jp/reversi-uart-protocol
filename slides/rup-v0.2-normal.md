@@ -290,7 +290,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## この資料の位置づけ
+## 解説編は最小実装ガイドの続き。正式な仕様書ではない
 
 <style scoped>
 table code { white-space: nowrap; }
@@ -391,7 +391,7 @@ th:first-child { width: 210px; }
 
 <a name="prior-nboard"></a>
 
-## 先行事例: NBoard Protocol
+## 先行事例の NBoard は、UART の自作 CPU を想定していない
 
 <div class="cols">
 <div>
@@ -420,7 +420,7 @@ th:first-child { width: 210px; }
 
 ---
 
-## NBoard の主なコマンドと、RUP で対応するもの
+## NBoard のコマンドの多くに、対応する RUP のコマンドがある
 
 <style scoped>
 table { font-size: 17px; }
@@ -679,7 +679,7 @@ FPGA の通信でよく使う作り方で、PC が始め、CPU は受けた行�
 
 ---
 
-## まだ決まっていない挙動（ご意見ください）
+## パスと対局中の `SB` の扱いを決めたい（ご意見ください）
 
 | 場面 | 案 |
 | --- | --- |
@@ -696,7 +696,7 @@ FPGA の通信でよく使う作り方で、PC が始め、CPU は受けた行�
 
 <!-- _class: book title -->
 
-## フィードバック募集中
+## Issue・PR・実装報告で、ご意見をください
 
 <div class="cols-wide">
 <div>

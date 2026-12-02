@@ -294,7 +294,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## RUP が決めること・決めないこと
+## RUP が決めるのは、UART 上のバイト列だけ
 
 - 自作 CPU（FPGA・ディスクリート・MCU）と PC の間を流れる **UART 上のバイト列** だけを決める
 - CPU 製作者が **仕様書 1 本で実装できる** ことが目標
@@ -439,7 +439,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## 最小実装のチェックリスト
+## 最小実装で守ることは 7 つ
 
 | 項目 | 値・ルール |
 | --- | --- |
@@ -468,7 +468,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## 接続から終局まで
+## 最初に送るのは PC。CPU は受けた行に応じて返す
 
 <div class="cols">
 <div>
@@ -504,7 +504,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## CPU 側の状態遷移（例）
+## CPU の状態は 4 つ。3 つは PC の行を待ち、BOOT だけが `RE` を送る
 
 <div class="cols-wide">
 <div>
@@ -667,7 +667,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## 未確定の挙動（ご意見ください）
+## パスと対局中の `SB` の扱いを決めたい（ご意見ください）
 
 **合法手があるのに CPU が `PA` を返したら**
 
@@ -683,7 +683,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## FPGA 実装者のための明文化候補
+## FPGA 実装者向けに、仕様へ書き足す候補を挙げた
 
 | 候補 | 内容 | 優先度 |
 | --- | --- | --- |
@@ -697,7 +697,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 <!-- _class: book title -->
 
-## フィードバック募集中
+## Issue・PR・実装報告で、ご意見をください
 
 <div class="cols-wide">
 <div>

@@ -290,7 +290,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## 作るもの: PC と UART で対局する CPU
+## 作るのは、PC と UART で対局する CPU
 
 <a name="src-setup"></a>
 
@@ -302,7 +302,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ---
 
-## UART の設定と、1 行の形
+## UART は 8N1。1 行は大文字 2 文字のコマンドと `\r\n`
 
 <style scoped>table td:first-child { white-space: nowrap; }</style>
 
@@ -453,7 +453,7 @@ M    O    d    3    \r   \n
 
 ---
 
-## 対局の流れ
+## 最初に送るのは PC。CPU は受けた行に応じて返す
 
 <div class="cols">
 <div>
@@ -501,7 +501,7 @@ M    O    d    3    \r   \n
 
 ---
 
-## 行の受け方
+## 1 バイトずつ受け、`\r\n` が来たら 1 行を実行する
 
 <div class="cols-narrow">
 <div>
@@ -551,7 +551,7 @@ M    O    d    3    \r   \n
 
 ---
 
-## 端末ソフトから手で試す
+## 端末ソフトから手で打てば、動作を確かめられる
 
 <style scoped>h3 { margin: 0 0 8px; } p { margin: 0 0 10px; }</style>
 
