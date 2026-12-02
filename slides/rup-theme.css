@@ -17,8 +17,10 @@ pre { font-size: 20px; line-height: 1.35; }
 table { font-size: 21px; }
 th { background: #e3f2fd; }
 
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-.cols-wide { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; align-items: start; }
+/* minmax(0, …) keeps a wide table from pushing the other column narrower. */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.cols-wide { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; align-items: start; }
+.cols-narrow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; }
 .note { font-size: 20px; color: #4a5568; }
 
 footer { font-size: 15px; color: #718096; }

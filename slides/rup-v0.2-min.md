@@ -47,7 +47,9 @@ GitHub
 
 ## UART の設定と、1 行の形
 
-<div class="cols">
+<style scoped>table td:first-child { white-space: nowrap; }</style>
+
+<div class="cols-wide">
 <div>
 
 | 項目 | 値 |
@@ -242,7 +244,7 @@ M    O    d    3    \r   \n
 
 ## 行の受け方
 
-<div class="cols">
+<div class="cols-narrow">
 <div>
 
 1. 1 バイトずつ受ける
@@ -299,15 +301,13 @@ M    O    d    3    \r   \n
 
 | 打つ行 | 返ってくる行 |
 | --- | --- |
-| `PI` | `+PI` |
+| `PI` | `+PI`。`-00` が返るときは、端末ソフトが LF だけを送っている |
 | `VE` | `+VE02` |
-| `pi` | `-00` |
-| `PI` | `+PI`（元に戻っている） |
+| `pi` | `-00`（小文字なのでエラー） |
+| `PI` | `+PI`。エラーの次の行から普通に受けている |
 | `SB` | `MOf5` など、黒の初手 |
 | `MOd6` など、白の合法手 | CPU の次の手 |
 | `EB` | 返事なし。待機に戻る |
-
-<p class="note">最初の <code>PI</code> に <code>-00</code> が返るときは、端末ソフトが LF だけを送っています。</p>
 
 </div>
 <div>
