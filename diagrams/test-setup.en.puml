@@ -2,6 +2,16 @@
 title Reference: typical test setup for a custom CPU
 
 skinparam shadowing false
+' Readable on white and on the slides' paper: dark text and lines, light fills.
+skinparam defaultFontColor #1A1F1C
+skinparam ArrowColor #3A4A42
+skinparam ArrowFontColor #1A1F1C
+skinparam TitleFontColor #0E2418
+skinparam note {
+    BackgroundColor #FFF4C2
+    BorderColor #A8820F
+    FontColor #1A1F1C
+}
 skinparam componentStyle rectangle
 hide <<plain>> stereotype
 

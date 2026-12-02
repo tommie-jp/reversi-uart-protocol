@@ -201,6 +201,8 @@ style: |
   /* Diagrams are PlantUML PNGs on white. Multiply them onto the paper so the
      white turns into the paper colour and the lines and boxes stay as drawn. */
   section.book img { mix-blend-mode: multiply; }
+  /* Click target over a `![bg right:30%]` figure (a background cannot be a link). */
+  a.bg-link-right30 { position: absolute; top: 0; right: 0; bottom: 0; width: 30%; display: block; z-index: 1; }
   section.book li::marker { color: var(--gold); }
   section.book ol li::marker { font-family: var(--serif); font-weight: 700; }
   /* Parts that carry their own colours. */
@@ -299,7 +301,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ## 規定する範囲は、赤い枠の中だけ
 
-![w:1150](../diagrams/scope-wide.ja.png)
+[![w:1150](../diagrams/scope-wide.ja.png)][fig-scope]
 
 - **赤い枠**: RUP が規定する範囲。メッセージ書式とリンク層
 - **灰色の枠**: 範囲外。作る人が自由に決める
@@ -320,7 +322,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 - **人間がそのまま読める**: 端末ソフトで `PI` と打てば `+PI` が返る。ロジアナなしで一次デバッグできる
 - **速度は製作者が選ぶ**: 9600 / 38400 / 115200 bps。CPU が安定して動く範囲で決めてよい
 
-![w:1000](../diagrams/test-setup.ja.png)
+[![w:1000](../diagrams/test-setup.ja.png)][fig-setup]
 
 ---
 
@@ -399,7 +401,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 <div class="cols-wide">
 <div>
 
-![w:640](../diagrams/minimal-impl.ja.png)
+[![w:640](../diagrams/minimal-impl.ja.png)][fig-minimal]
 
 </div>
 <div>
@@ -433,6 +435,11 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 | 盤面の持ち方 | `BO` の並び（行優先 64 文字）以外は自由。ビットボードでもよい |
 
 ![bg right:30% contain](../diagrams/board-coord.ja.png)
+
+<!-- The figure is a background image, so lay a link over its area. -->
+<a class="bg-link-right30"
+  href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/board-coord.ja.png"
+  aria-label="座標の図を GitHub で大きく見る"></a>
 
 ---
 
@@ -483,7 +490,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 <div class="cols-wide">
 <div>
 
-![w:620](../diagrams/state-external-cpu.ja.png)
+[![w:620](../diagrams/state-external-cpu.ja.png)][fig-state]
 
 </div>
 <div>
@@ -608,7 +615,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </div>
 <div>
 
-![h:500](../diagrams/flow-recovery.ja.png)
+[![h:500](../diagrams/flow-recovery.ja.png)][fig-recovery]
 
 </div>
 </div>
@@ -696,3 +703,8 @@ Issue・PR・実装報告をお待ちしています
 [readme-en]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.md
 [kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
 [review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/doc/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
+[fig-scope]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/scope-wide.ja.png
+[fig-setup]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/test-setup.ja.png
+[fig-minimal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/minimal-impl.ja.png
+[fig-state]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/state-external-cpu.ja.png
+[fig-recovery]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/flow-recovery.ja.png

@@ -201,6 +201,8 @@ style: |
   /* Diagrams are PlantUML PNGs on white. Multiply them onto the paper so the
      white turns into the paper colour and the lines and boxes stay as drawn. */
   section.book img { mix-blend-mode: multiply; }
+  /* Click target over a `![bg right:30%]` figure (a background cannot be a link). */
+  a.bg-link-right30 { position: absolute; top: 0; right: 0; bottom: 0; width: 30%; display: block; z-index: 1; }
   section.book li::marker { color: var(--gold); }
   section.book ol li::marker { font-family: var(--serif); font-weight: 700; }
   /* Parts that carry their own colours. */
@@ -279,7 +281,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 
 ## 作るもの: PC と UART で対局する CPU
 
-![w:1100](../diagrams/test-setup.ja.png)
+[![w:1100](../diagrams/test-setup.ja.png)][fig-setup]
 
 - PC の対局プログラムが **相手の手** を送り、CPU が **自分の手** を返す
 - RUP が決めるのは、UART を流れる **文字の並び** だけ。変換器・電圧・コネクタは自由
@@ -427,7 +429,7 @@ M    O    d    3    \r   \n
 </div>
 <div>
 
-![w:440](../diagrams/minimal-impl.ja.png)
+[![w:440](../diagrams/minimal-impl.ja.png)][fig-minimal]
 
 <p class="note">回路の構成例。思考ロジックと UART の間に、行パーサと状態機械を置く。</p>
 
@@ -603,3 +605,5 @@ M    O    d    3    \r   \n
 
 [normal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-normal.pdf
 [readme-ja]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.ja.md
+[fig-setup]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/test-setup.ja.png
+[fig-minimal]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/diagrams/minimal-impl.ja.png

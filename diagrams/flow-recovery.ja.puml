@@ -2,6 +2,26 @@
 title 異常系・復帰フロー（対局中の CPU リセット）
 
 skinparam shadowing false
+' Readable on white and on the slides' paper: dark text and lines, light fills.
+skinparam defaultFontColor #1A1F1C
+skinparam ArrowColor #3A4A42
+skinparam ArrowFontColor #1A1F1C
+skinparam TitleFontColor #0E2418
+skinparam note {
+    BackgroundColor #FFF4C2
+    BorderColor #A8820F
+    FontColor #1A1F1C
+}
+skinparam sequence {
+    ParticipantBackgroundColor #EAF1EC
+    ParticipantBorderColor #3A4A42
+    ParticipantFontColor #0E2418
+    LifeLineBorderColor #7C8F84
+    DividerBackgroundColor #EAF1EC
+    DividerBorderColor #7C8F84
+    DividerFontColor #0E2418
+    GroupBorderColor #7C8F84
+}
 skinparam sequenceMessageAlign center
 skinparam ParticipantPadding 40
 

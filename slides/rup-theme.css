@@ -190,6 +190,8 @@ section.book .note { color: var(--muted); }
 /* Diagrams are PlantUML PNGs on white. Multiply them onto the paper so the
    white turns into the paper colour and the lines and boxes stay as drawn. */
 section.book img { mix-blend-mode: multiply; }
+/* Click target over a `![bg right:30%]` figure (a background cannot be a link). */
+a.bg-link-right30 { position: absolute; top: 0; right: 0; bottom: 0; width: 30%; display: block; z-index: 1; }
 section.book li::marker { color: var(--gold); }
 section.book ol li::marker { font-family: var(--serif); font-weight: 700; }
 /* Parts that carry their own colours. */

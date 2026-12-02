@@ -2,8 +2,16 @@
 title 座標系と BO 文字列の対応（初期局面）
 
 skinparam shadowing false
-skinparam noteBackgroundColor #FFFDE7
-skinparam noteBorderColor #F9A825
+' Readable on white and on the slides' paper: dark text and lines, light fills.
+skinparam defaultFontColor #1A1F1C
+skinparam ArrowColor #3A4A42
+skinparam ArrowFontColor #1A1F1C
+skinparam TitleFontColor #0E2418
+skinparam note {
+    BackgroundColor #FFF4C2
+    BorderColor #A8820F
+    FontColor #1A1F1C
+}
 
 note as Board
   **盤面（8 × 8）** WOF 棋譜表記準拠
