@@ -634,7 +634,7 @@ To honor "CR+LF only" from §5, configure the terminal in CRLF mode.
 
 The default is often LF only, so verify the setting on first connection. If
 LF only is sent, the CPU returns `-03` (`-00` in a minimal implementation)
-per §5.1.
+per §5.2.
 
 **How rewritten line endings show up**: when the §5.2 rules flag a
 violation, PC-side software can use the table below to report a likely
@@ -685,7 +685,7 @@ sets raw mode itself, so this is not needed there).
 - **Robust line-end detection**: the byte sequence `0x0D 0x0A` does not occur
   in plain ASCII text, so it is more resilient against false positives than a
   bare LF (and recovers cleanly after binary-noise corruption). An isolated
-  CR or LF on its own is itself a §5.1 violation signal.
+  CR or LF on its own is itself a §5.2 violation signal.
 - **Line-ending rewrites are detected on every line**: when terminal
   software or the tty layer rewrites line endings, an isolated CR or LF
   always results. The receiver treats it as a violation under the §5.2
