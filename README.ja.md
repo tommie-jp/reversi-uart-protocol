@@ -681,6 +681,17 @@ v0.2 で導入。CPU 製作者の独自コマンドが RUP コア領域と衝突
 ドラフトに対する 4 つの視点（自作 CPU 作成者 / FPGA 制作者 / リバーシゲーマー /
 PC 側実装者）からのレビュー結果については、別ファイル [設計レビュー.md](docs/設計レビュー.md) を参照。
 
+そのほかの検討資料（`docs/`）:
+
+- [NBoard-Protocol概要.md](docs/NBoard-Protocol概要.md) / [NBoard互換性検討.md](docs/NBoard互換性検討.md):
+  NBoard Protocol のあらましと、RUP との互換性
+- [GTP比較.md](docs/GTP比較.md): 囲碁の GTP との比べ
+- [01-RUP対応ツール調査.md](docs/01-RUP対応ツール調査.md): RUP v0.2 を話すツールと CPU 側の実装
+- [02-GGS-Protocol調査.md](docs/02-GGS-Protocol調査.md): 対局サーバ GGS のプロトコルと、RUP の参考になる点
+- [03-常時対局できるオセロのサーバ調査.md](docs/03-常時対局できるオセロのサーバ調査.md):
+  GGS のほかに常時対局できるサーバがあるか
+- [04-GGS中継設計.md](docs/04-GGS中継設計.md): 自作 CPU を GGS で対局させる中継の設計
+
 ## 17. 本書に追記を検討するなら
 
 リバーシ／オセロ界隈の慣習・他プロトコルとの整合性を踏まえた、本書への

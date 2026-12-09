@@ -783,6 +783,21 @@ Review notes from four perspectives (custom CPU author / FPGA designer /
 Reversi player / PC-side implementer) live in a separate file:
 [design-review.md (設計レビュー.md)](docs/設計レビュー.md).
 
+Other background documents in `docs/` (in Japanese):
+
+- [NBoard-Protocol概要.md](docs/NBoard-Protocol概要.md) /
+  [NBoard互換性検討.md](docs/NBoard互換性検討.md): an overview of the NBoard
+  Protocol and its compatibility with RUP
+- [GTP比較.md](docs/GTP比較.md): a comparison with GTP (Go Text Protocol)
+- [01-RUP対応ツール調査.md](docs/01-RUP対応ツール調査.md): tools and CPU-side
+  implementations that speak RUP v0.2
+- [02-GGS-Protocol調査.md](docs/02-GGS-Protocol調査.md): the protocol of the
+  GGS game server, and what RUP can learn from it
+- [03-常時対局できるオセロのサーバ調査.md](docs/03-常時対局できるオセロのサーバ調査.md):
+  whether any always-on Othello server other than GGS exists
+- [04-GGS中継設計.md](docs/04-GGS中継設計.md): a design for a relay that lets
+  a homebrew CPU play on GGS
+
 ## 17. Possible Future Additions
 
 Candidates for future additions, considering Reversi/Othello conventions and
