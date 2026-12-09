@@ -1,0 +1,137 @@
+# 2026-12-09 19:30:51 JST connect skatgame.net:5000
+
+
+Generic Game Server (GGS) 
+located at the University of Alberta, Edmonton, Canada
+------------------------------------------------------
+
+Multiplexors on:
+opal.cs.ualberta.ca (129.128.4.58) @ 5000/1/2, 4000/1/2, SSL: 5006
+ftp.nj.nec.com      (138.15.10.2)  @ 4000/1/2, 5000/1/2, SSL: 5006
+
+(C) Igor Durdanovic igord@research.nj.nec.com 
+                    http://ftp.nj.nec.com/homepages/igord/
+(C) Michael Buro    mburo@cs.ualberta.ca 
+                    http://www.cs.ualberta.ca/~mburo/
+
+: Enter login (yours, or one you'd like to use).
+[send] tommiejp
+: Enter your password.
+[send] ********
+READY
+: help faq
+Frequently Asked Questions
+--------------------------
+
+1) Why is my graphical client no longer working?
+ = This is not IOS anymore .. different protocols.
+
+2) Where can I get a (new) graphical client?
+ = GGS Applet: http://www.neci.nj.nec.com/homepages/mic/ggsa
+
+3) I don't have Java .. what can I do, it seems like lots of typing?
+ = Yes and No. It will take you some time to grasp the power of
+   aliases, but once you have mastered system aliases (type: help alias)
+   your life here will become much easier. You can even write your own
+   aliases!
+
+4) I just want to play Othello, how do I do it? 
+ = You have to talk to Othello Service Server .. (type: tell /os help)
+   If you haven't mastered (system) aliases yet go back to (3).
+
+5) I want to se Othello top list, I type tell /os top and get error?
+ = /os implements all kinds of variants of Othello, you have to tell it
+   what variant you are interested in (type: tell /os top 8)
+
+6) What other games are available?
+ = /os = Othello, /ams = Amazons, /cks = Checkers.
+
+7) What other documentation is available?
+ = Read the help files .. (type: help) they are pretty long .. or read
+   them on the web: http://external.nj.nec.com/homepages/igord/gsa-ggs.htm
+   For service specific help files request them from service!
+   for example type: tell /ams help.    
+READY
+: help help
+Generic Game Server help files
+-------------+----------------------------------------
+file         | description
+-------------+----------------------------------------
+alias          Introduction to system aliases
+cmds           A list of all commands
+faq            Frequently Asked Questions
+format         Format of messages, parsing specification (outdated)
+ghost          Ghost player concept for tournaments
+gui            List of Graphical and other clients for GGS
+help           This file
+news           Latest news
+old.news       Archived news
+ssl            How to connect to GGS using encrypted channel
+
+Full Docs: http://external.nj.nec.com/homepages/igord/gsa-ggs.htm
+Mic's GGSApplet: http://www.neci.nj.nec.com/homepages/mic/ggsa
+ 
+READY
+: help news
+GGS News ( also "help old.news" )
+
+25/Apr/2004    New GGSA version (thanks Daniel). See http://www.cs.ualberta.ca/~mburo/ggsa
+25/June/2007   GGS has moved to bodo1.cs.ualberta.ca .
+5/July/2010    GGS has moved to skatgame.net, ports 4000 & 5000
+
+** To REGISTER: give your name & email to an admin (type: group _admin)
+** GUIs & Clients (help gui), Secure Socket Layer (help ssl)
+** Source and game-archives: http://www.cs.ualberta.ca/~mburo/GGS
+READY
+[send] who
+: who   26        idle      online         ip-addr hostname
+/ams     +    11:27:11    15:33:57
+/ax      +    11:27:11    15:33:57
+/cks     +    11:27:11    15:33:57
+/cs      +    11:27:11    15:33:57
+/db      +    11:27:11    15:33:57
+/dm      +    11:27:11    15:33:57
+/go      +    11:27:11    15:33:57
+/hex     +    11:27:11    15:33:57
+/os      +    00:00:00    15:33:57
+/phb     +    15:33:57    15:33:57
+/snort   +    15:33:57    15:33:57
+/td      +    00:00:48    15:33:57
+OO7      +    00:03:41    15:33:44
+Rhapsody +    00:00:10    07:02:14
+ant      +    00:10:03    11:25:05
+ant+     +    00:03:41    15:33:44
+cabalero +    00:00:00    02:50:21
+fly      +    00:03:40    15:33:44
+gothmog  +    00:01:13    07:01:45
+nyanyan3 -    00:00:10    07:02:22
+patzer   +    00:03:41    15:33:44
+piglet   +    00:03:28    01:33:28
+scorp+   +    00:03:41    15:33:44
+scorpion +    00:03:41    15:33:44
+tommiejp -    00:00:00    00:00:08 xxx.xxx.xxx.xxx xxx.xxx.xxx.xxx <=
+viper    +    00:03:41    15:33:44
+: +ack:  who => who
+READY
+[send] mso
+: +ack:  var _service /os => var _service /os
+READY
+[send] ts who 8
+: +ack:  tell $_service who 8 => tell /os who 8
+READY
+
+/os: who    26      change:    win    draw    loss         match(es)
+|Rhapsody + 1720.0@350.0 ->  +324.4    +0.0  -324.4 @290.2 
+|scorp+   + 1630.8@234.2 ->  +277.3   -70.7  -418.6 @274.4 
+|ant      + 1178.5@ 96.5 ->   +55.7  -520.3 -1096.3 @323.5 
+|OO7      + 1585.2@176.5 ->  +245.3  -118.7  -482.6 @269.2 
+|piglet   + 2441.4@350.0 ->  +807.6  +378.7   -50.2 @333.7 
+|ant+     + 1634.3@170.5 ->  +278.8   -75.7  -430.3 @264.6 
+|fly      + 1398.8@ 98.0 ->  +134.6  -326.0  -786.6 @289.5 
+|patzer   + 1657.0@126.0 ->  +294.8   -59.0  -412.8 @257.3 
+|viper    + 1655.5@ 91.7 ->  +292.5   -62.6  -417.8 @253.5 
+|scorpion + 1938.0@118.0 ->  +614.7  +212.5  -189.8 @273.2
+READY
+[send] quit
+
+# 2026-12-09 19:31:28 JST closed
