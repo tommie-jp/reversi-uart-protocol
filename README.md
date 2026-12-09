@@ -4,13 +4,22 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
+> **2026-12-09 New to RUP?**
+>
+> Start with the minimal implementation guide, which covers only the
+> required commands.
+>
+> - [rup-v0.2-min.pdf](slides/rup-v0.2-min.pdf) (in Japanese)
+
 2026-12-01
 
 Author: [tommie.jp](https://tommie.jp) ([@tommie-jp](https://github.com/tommie-jp))
 
-Handout: the pamphlet for the 2026-11-28 homebrew CPU meetup
-([PDF](https://tommie-jp.github.io/soft-fpga/docs/08-pamphlet/pamphlet.pdf),
-in Japanese)
+Pamphlet: [PDF](https://tommie-jp.github.io/soft-fpga/docs/08-pamphlet/pamphlet.pdf)
+(in Japanese)
+
+Background: design notes and research memos behind this specification
+live in [docs/](docs/) (in Japanese; listed in [§16](#16-design-review)).
 
 - A communication protocol for connecting a CPU that implements a Reversi
   algorithm (intended for FPGA, discrete logic, etc.) to a PC over UART, so it

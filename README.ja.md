@@ -4,11 +4,19 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
+> **2026-12-09 初めて実装する方へ**
+>
+> 必須コマンドだけをまとめた最小実装ガイドから読むと、早く動かせます。
+>
+> - [rup-v0.2-min.pdf](slides/rup-v0.2-min.pdf)
+
 2026-12-01
 
 提案者: [tommie.jp](https://tommie.jp) ([@tommie-jp](https://github.com/tommie-jp))
 
-配布資料: 2026-11-28 の勉強会（自作CPUを語る会）で配るパンフレット（[PDF](https://tommie-jp.github.io/soft-fpga/docs/08-pamphlet/pamphlet.pdf)）
+パンフレット: [PDF](https://tommie-jp.github.io/soft-fpga/docs/08-pamphlet/pamphlet.pdf)
+
+参考資料: 仕様を決めるまでの検討資料と調査メモを [docs/](docs/) に置いています（一覧は [§16](#16-設計レビュー)）。
 
 - 自作 CPU を PC に UART で接続し、PC 上のソフトと通信するためのプロトコル仕様。
 - 想定する CPU は、リバーシアルゴリズムを FPGA / ディスクリートなどに実装したもの。
