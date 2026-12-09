@@ -271,7 +271,7 @@ style: |
 <img class="avatar" src="avatar-tommie-jp.png" alt="tommie-jp のアイコン">
 tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 </p>
-<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.3 ／ 2026-12-01</p>
+<p class="cover-edition">プロトコル: RUP ドラフト v0.2 ／ この資料: v0.2.4 ／ 2026-12-09</p>
 <!-- markdownlint-disable MD013 -->
 <p class="cover-note"><strong>新しい版があります。</strong>初めて実装する方は
 <a href="https://github.com/tommie-jp/reversi-uart-protocol/blob/main/slides/rup-v0.2-min.pdf">rup-v0.2-min.pdf</a>
@@ -709,6 +709,7 @@ tommie.jp（<a href="https://github.com/tommie-jp">@tommie-jp</a>）
 - [`README.ja.md`][readme-ja] ／ [`README.md`][readme-en]: 仕様本文（日本語 ／ 英語）
 - [`docs/検討事項.md`][kentou]: 未確定の項目
 - [`docs/設計レビュー.md`][review]: 4 つの立場からのレビュー
+- 調査メモ: [対応ツール][m01] ／ [GGS][m02] ／ [ほかの対局サーバ][m03] ／ [GGS との中継][m04]
 
 Issue・PR・実装報告をお待ちしています
 
@@ -840,6 +841,10 @@ Issue・PR・実装報告をお待ちしています
 [readme-en]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/README.md
 [kentou]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/%E6%A4%9C%E8%A8%8E%E4%BA%8B%E9%A0%85.md
 [review]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/%E8%A8%AD%E8%A8%88%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC.md
+[m01]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/01-RUP%E5%AF%BE%E5%BF%9C%E3%83%84%E3%83%BC%E3%83%AB%E8%AA%BF%E6%9F%BB.md
+[m02]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/02-GGS-Protocol%E8%AA%BF%E6%9F%BB.md
+[m03]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/03-%E5%B8%B8%E6%99%82%E5%AF%BE%E5%B1%80%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%AA%E3%82%BB%E3%83%AD%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E8%AA%BF%E6%9F%BB.md
+[m04]: https://github.com/tommie-jp/reversi-uart-protocol/blob/main/docs/04-GGS%E4%B8%AD%E7%B6%99%E8%A8%AD%E8%A8%88.md
 [fig-scope]: #fig-scope
 [fig-setup]: #fig-setup
 [fig-minimal]: #fig-minimal
